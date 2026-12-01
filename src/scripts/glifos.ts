@@ -112,17 +112,17 @@ const infopgr: Glifo = (u, v, t) => {
   return [0, false];
 };
 
-// 04 — Plataforma unificada: una barra común y 17 módulos que se encienden.
+// 04 — Plataforma unificada: una barra común y 21 módulos (20+) que se encienden.
 const siapp: Glifo = (u, v, t) => {
   if (inRect(u, v, 0.08, 0.1, 0.92, 0.17)) return [0.75, false];
-  const cols = 6, rowsN = 3, x0 = 0.08, y0 = 0.25, w = 0.84 / cols, h = 0.65 / rowsN;
+  const cols = 7, rowsN = 3, x0 = 0.08, y0 = 0.25, w = 0.84 / cols, h = 0.65 / rowsN;
   const c = Math.floor((u - x0) / w), r = Math.floor((v - y0) / h);
   if (c < 0 || c >= cols || r < 0 || r >= rowsN) return [0, false];
   const id = r * cols + c;
-  if (id >= 17) return [0, false];
+  if (id >= 21) return [0, false];
   const lx = x0 + c * w + 0.012, ly = y0 + r * h + 0.02, hx = lx + w - 0.024, hy = ly + h - 0.04;
   if (!inRect(u, v, lx, ly, hx, hy)) return [0, false];
-  const on = Math.floor(t * 1.6) % 17;
+  const on = Math.floor(t * 1.6) % 21;
   if (id === on) return [1, true];
   return onRect(u, v, lx, ly, hx, hy, 0.01) ? [0.62, false] : [0.16, false];
 };

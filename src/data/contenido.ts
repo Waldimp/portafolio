@@ -223,12 +223,12 @@ export const proyectos: Proyecto[] = [
     },
     puntos: {
       es: [
-        '17 micro-frontends en Angular con Native Federation y Nx.',
+        'Más de 20 micro-frontends en Angular con Native Federation y Nx.',
         '.NET 9 con SQL Server, procesos en segundo plano y notificaciones en tiempo real.',
         'App móvil en React Native, CI en GitLab y pruebas de punta a punta con Playwright.',
       ],
       en: [
-        '17 Angular micro-frontends with Native Federation and Nx.',
+        '20+ Angular micro-frontends with Native Federation and Nx.',
         '.NET 9 with SQL Server, background jobs and real-time notifications.',
         'React Native mobile app, GitLab CI and end-to-end tests with Playwright.',
       ],
@@ -237,7 +237,7 @@ export const proyectos: Proyecto[] = [
     metrica: { valor: '1,500+', label: { es: 'commits propios en el frontend', en: 'of my own commits on the frontend' } },
     leyenda: [
       { tono: 'bone', texto: { es: 'Una sola plataforma', en: 'One platform' } },
-      { tono: 'ac', texto: { es: 'Uno de los 17 módulos', en: 'One of the 17 modules' } },
+      { tono: 'ac', texto: { es: 'Uno de sus más de 20 módulos', en: 'One of its 20+ modules' } },
     ],
   },
   {
@@ -321,7 +321,7 @@ export const metodo: Record<Lang, { titulo: string; texto: string }[]> = {
 
 export const cifras: { texto: string; label: T }[] = [
   { texto: '5+', label: { es: 'años construyendo software', en: 'years building software' } },
-  { texto: '17', label: { es: 'micro-frontends en una sola plataforma', en: 'micro-frontends in a single platform' } },
+  { texto: '20+', label: { es: 'micro-frontends en una sola plataforma', en: 'micro-frontends in a single platform' } },
   { texto: '3', label: { es: 'servicios de agentes de IA en Google Cloud', en: 'AI agent services on Google Cloud' } },
 ];
 
@@ -347,7 +347,7 @@ export const experiencia: { periodo: T; titulo: T; lugar: T; logro: T }[] = [
   { periodo: { es: '2026 — hoy', en: '2026 — now' }, titulo: { es: 'Cofundador y líder técnico', en: 'Co-Founder & Tech Lead' }, lugar: { es: 'OBELYSK · laboratorio de IA y robótica', en: 'OBELYSK · AI & robotics lab' },
     logro: { es: 'Dirijo la tecnología de CLEAY y a un equipo de tres desarrolladores.', en: 'I lead CLEAY’s technology and a team of three developers.' } },
   { periodo: { es: '2022 — hoy', en: '2022 — now' }, titulo: { es: 'Líder de frontend y agentes de IA', en: 'Lead Frontend Developer & AI agents' }, lugar: PGR,
-    logro: { es: 'Plataforma de 17 micro-frontends y, desde 2025, agentes desplegados en Cloud Run y publicados en Gemini Enterprise.', en: 'A 17 micro-frontend platform and, since 2025, agents deployed on Cloud Run and published on Gemini Enterprise.' } },
+    logro: { es: 'Plataforma de más de 20 micro-frontends y, desde 2025, agentes desplegados en Cloud Run y publicados en Gemini Enterprise.', en: 'A platform of 20+ micro-frontends and, since 2025, agents deployed on Cloud Run and published on Gemini Enterprise.' } },
   { periodo: { es: '2025 — 2026', en: '2025 — 2026' }, titulo: { es: 'Evaluador de código generado por IA', en: 'AI Training Contributor' }, lugar: { es: 'Outlier AI · remoto', en: 'Outlier AI · remote' },
     logro: { es: 'Evalué y corregí código generado por IA: requisitos, bugs, seguridad y pruebas.', en: 'Evaluated and corrected AI-generated code: requirements, bugs, security and tests.' } },
   { periodo: { es: '2021 — 2022', en: '2021 — 2022' }, titulo: { es: 'Desarrollador full stack', en: 'Full Stack Developer' }, lugar: { es: 'Brothers Mechanical Inc. · EE. UU., remoto', en: 'Brothers Mechanical Inc. · USA, remote' },
