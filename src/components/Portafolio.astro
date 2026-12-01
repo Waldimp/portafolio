@@ -1,0 +1,309 @@
+---
+import { persona, ui, hero, sobre, datosClave, interludio, version, proyectos, metodo, cifras, anios, matriz, experiencia, educacion, type Lang } from '../data/contenido';
+import retrato from '../data/retrato.json';
+import Flecha from './Flecha.astro';
+import Marca from './Marca.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (k: keyof typeof ui) => ui[k][lang];
+const otro = lang === 'es' ? '/en/' : '/';
+const puntos = retrato.cells.split(',').filter((v: string) => v !== '0').length;
+const fmt = new Intl.NumberFormat(lang === 'es' ? 'es-SV' : 'en-US', { useGrouping: lang === 'es' ? false : true });   // RAE: «3707», sin separador
+const pad = (n: number) => String(n).padStart(2, '0');
+const anio = 2026;
+const grupos = [
+  { tipo: 'pro' as const, label: t('profesional') },
+  { tipo: 'personal' as const, label: t('personal') },
+];
+let n = 0;
+---
+<a class="skip" href="#contenido">{t('saltar')}</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href={lang === 'es' ? '/' : '/en/'}>
+      <Marca class="brand-mark" />
+      <span>{persona.nombre}</span>
+    </a>
+    <nav class="hdr-mid mono" aria-label={lang === 'es' ? 'Secciones' : 'Sections'}>
+      <a class="ul" href="#trabajo">{t('trabajo')}</a>
+      <a class="ul" href="#metodo">{t('metodo')}</a>
+      <a class="ul" href="#contacto">{t('contacto')}</a>
+    </nav>
+    <div class="hdr-end mono">
+      <a class="ul hdr-cta" href="#trabajo">{lang === 'es' ? 'Trabajo' : 'Work'}</a>
+      <a class="ul hdr-cta" href="#contacto">{t('contacto')}</a>
+      <a class="ul lang" href={otro} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'}>{t('idioma')}<span class="sr-only"> — {t('idiomaLabel')}</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- 00 · Hero: una sola pieza. El retrato se convierte, con el scroll, en el sistema que construyo. -->
+  <section class="hero" aria-labelledby="nombre" data-hero>
+    <div class="hero-stage">
+      <canvas class="stage-canvas" data-morph-canvas aria-hidden="true" data-etiquetas={JSON.stringify(interludio.etiquetas[lang])}></canvas>
+      <div class="stage-center" aria-hidden="true"></div>
+      <div class="wrap grid hero-grid">
+        <figure class="hero-portrait" aria-hidden="true" data-ancla>
+          <figcaption class="mono faint hero-copy" data-fade><span class="vrt">Fig. 00 — {lang === 'es' ? 'Autorretrato en puntos' : 'Self-portrait in dots'}</span></figcaption>
+        </figure>
+        <h1 class="hero-name hero-copy" id="nombre" data-hero-name>
+          <span class="rv-line"><span>Walter</span></span>
+          <span class="rv-line l2"><span class="it">Mejía</span></span>
+          <span class="sr-only"> — {t('rol')}</span>
+        </h1>
+        <div class="hero-meta hero-copy">
+          <p class="claim"><span class="sr-only">{hero.titular[lang]}</span><span aria-hidden="true" data-split>{hero.titular[lang]}</span></p>
+          <div class="side">
+            <div class="row mono" data-fade><span class="faint">{t('rolLabel')}</span><span>{t('rol')}</span></div>
+            <div class="row mono" data-fade><span class="faint">{lang === 'es' ? 'Base' : 'Based in'}</span><span>{persona.ciudad}, El Salvador</span></div>
+            <div class="row mono" data-fade><span class="faint">{lang === 'es' ? 'Estado' : 'Status'}</span><span style="display:inline-flex;align-items:center;gap:10px"><i class="pulse"></i>{t('disponible')}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot mono faint hero-copy" data-fade>
+        <span class="scroll-cue"><i></i>{t('bajar')}</span>
+        <a class="ul" href="#p-orquestador">{lang === 'es' ? 'Ver mi trabajo' : 'See my work'}<Flecha down /></a>      </div>
+      <!-- La transformación, contada en tres pasos -->
+      <div class="morph-ui" data-morph>
+        <div class="wrap morph-head mono">
+          <h2 class="n faint" id="h-morph">{interludio.titulo[lang]}</h2>
+          <span class="faint">Fig. A</span>
+        </div>
+        <canvas class="morph-static" data-morph-static aria-hidden="true" data-etiquetas={JSON.stringify(interludio.etiquetas[lang])}></canvas>
+        <div class="wrap morph-foot">
+          <ol class="morph-steps">
+            {interludio.pasos.map((p, i) => <li data-paso={i}><span class="mono faint">{pad(i + 1)}</span><span class="txt">{p[lang]}</span></li>)}
+          </ol>
+          <p class="morph-pie faint">{interludio.pie[lang].replace('{n}', fmt.format(puntos))}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · Sobre mí -->
+  <section class="sec about" id="sobre" aria-labelledby="h-sobre">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>01</b> — </span><span id="h-sobre">{t('sobre')}</span></h2></div>
+      <div class="rule" data-rule></div>
+      <div class="grid" style="margin-top:clamp(40px,5vw,72px)">
+        <p class="lead"><span class="sr-only">{hero.bajada[lang]}</span><span aria-hidden="true" data-words>{hero.bajada[lang]}</span></p>
+        <dl class="facts mono" data-fade>
+          {datosClave.map((d) => <div><dt class="faint">{d.k[lang]}</dt><dd>{d.v[lang]}</dd></div>)}
+        </dl>
+        <div class="cols">
+          {sobre[lang].map((p) => <p class="body" data-fade>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Trabajo -->
+  <section class="sec" id="trabajo" aria-labelledby="h-trabajo">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>02</b> — </span><span id="h-trabajo">{t('trabajo')}</span></h2><span class="faint r">{pad(proyectos.length)} {lang === 'es' ? 'proyectos' : 'projects'}</span></div>
+      <p class="h2" data-dots style="margin:clamp(24px,3vw,40px) 0 clamp(40px,5vw,72px)">
+        {lang === 'es' ? 'Agentes, plataformas y productos. Del diseño al despliegue.' : 'Agents, platforms and products. From design to deployment.'}
+      </p>
+      {grupos.map((g) => (
+        <Fragment>
+          <div class="work-group mono faint"><span>{g.label}</span></div>
+          <ol class="work-list" data-work>
+            {proyectos.filter((p) => p.tipo === g.tipo).map((p) => {
+              const i = n++;
+              const abierto = i === 0;
+              return (
+                <li class="job" data-open={abierto ? 'true' : 'false'} id={`p-${p.id}`}>
+                  <h3>
+                    <button class="job-btn" type="button" aria-expanded={abierto ? 'true' : 'false'} aria-controls={`panel-${p.id}`} data-job>
+                      <span class="mono faint">{pad(i + 1)}</span>
+                      <span class="t">{p.titulo[lang]}</span>
+                      <span class="c">{p.contexto[lang]}<span class="y-m"> · {p.anio}</span></span>
+                      <span class="y mono faint">{p.anio}</span>
+                      <span class="pm" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="job-panel" id={`panel-${p.id}`} role="region" aria-label={p.titulo[lang]} inert={!abierto}>
+                    <div>
+                      <div class="job-inner">
+                        <figure class="job-fig">
+                          <div class="job-glyph" aria-hidden="true">
+                            <canvas data-glyph={p.id}></canvas>
+                            <span class="tag mono faint">Fig. {pad(i + 1)}</span>
+                          </div>
+                          <figcaption>
+                            <ul class="legend mono faint">
+                              {p.leyenda.map((l) => <li><i class={l.tono}></i>{l.texto[lang]}</li>)}
+                            </ul>
+                          </figcaption>
+                        </figure>
+                        <div class="job-copy">
+                          <p class="sum">{p.resumen[lang]}</p>
+                          <ul>{p.puntos[lang].map((x) => <li>{x}</li>)}</ul>
+                          {p.notas && (
+                            <dl class="notes">
+                              {p.notas.map((x) => <div><dt class="mono faint">{x.k[lang]}</dt><dd>{x.v[lang]}</dd></div>)}
+                            </dl>
+                          )}
+                          {p.metrica && <p class="job-metric"><b>{lang === 'es' ? p.metrica.valor.replace(/(\d),(\d{3})/, '$1$2') : p.metrica.valor}</b><span class="mono faint">{p.metrica.label[lang]}</span></p>}
+                          <dl class="job-facts">
+                            <dt class="mono">{t('rolLabel')}</dt><dd>{p.rol[lang]}</dd>
+                            <dt class="mono">{t('stackLabel')}</dt><dd class="chips">{p.stack.map((s) => <span>{s}</span>)}</dd>
+                          </dl>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </Fragment>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 · Método -->
+  <section class="sec method" id="metodo" aria-labelledby="h-metodo">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>03</b> — </span><span id="h-metodo">{t('metodo')}</span></h2><span class="faint r">{lang === 'es' ? 'Desarrollo agéntico' : 'Agentic development'}</span></div>
+      <div class="rule" data-rule></div>
+      <div class="grid" style="margin-top:clamp(40px,5vw,72px)">
+        <div class="method-side">
+          <p class="h2">{lang === 'es' ? 'Uso IA para ir más rápido, no para pensar menos.' : 'I use AI to move faster, not to think less.'}</p>
+          <p class="body" data-fade>{lang === 'es'
+            ? 'Trabajo con agentes de código todos los días, pero el criterio no se delega: especifico, dirijo, reviso y mido antes de que algo llegue a producción.'
+            : 'I work with coding agents every day, but judgment isn’t delegated: I specify, direct, review and measure before anything reaches production.'}</p>
+        </div>
+        <div class="method-steps" data-steps>
+          <span class="method-progress" aria-hidden="true" data-steps-progress></span>
+          <ol>
+            {metodo[lang].map((s, i) => (
+              <li class="step">
+                <span class="mono faint">{pad(i + 1)}</span>
+                <h3>{s.titulo}</h3>
+                <p class="body">{s.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Cifras -->
+  <section class="sec" id="cifras" aria-labelledby="h-cifras">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>04</b> — </span><span id="h-cifras">{t('cifras')}</span></h2></div>
+      <div class="nums">
+        {cifras.map((c) => (
+          <div class="num">
+            <canvas data-cifra={c.texto} aria-hidden="true"></canvas>
+            <p><span class="sr-only">{c.texto} </span>{c.label[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Herramientas -->
+  <section class="sec" id="herramientas" aria-labelledby="h-stack">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>05</b> — </span><span id="h-stack">{t('stack')}</span></h2></div>
+      <p class="h2" data-dots style="margin:clamp(24px,3vw,40px) 0 clamp(48px,6vw,80px)">
+        {lang === 'es' ? 'Del componente al agente.' : 'From the component to the agent.'}
+      </p>
+      <div class="matrix-wrap" data-matrix>
+        <table class="matrix">
+          <caption class="sr-only">{lang === 'es' ? 'Herramientas que uso y en qué años' : 'Tools I use and in which years'}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="mono faint">{lang === 'es' ? 'Herramienta' : 'Tool'}</th>
+              {anios.map((a) => <th scope="col" class="mono faint"><span class="yp">20</span>{String(a).slice(2)}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {matriz.map((r, i) => (
+              <tr style={`--i:${i}`}>
+                <th scope="row"><span class="m-name">{r.nombre.replaceAll(' · ', ' · ')}</span><span class="m-grp mono faint">{r.grupo[lang]}</span></th>
+                {anios.map((a, j) => (
+                  <td style={`--j:${j}`}>
+                    <i class={a >= r.desde && a <= r.hasta ? 'd on' : 'd'} aria-hidden="true"></i>
+                    <span class="sr-only">{a >= r.desde && a <= r.hasta ? (lang === 'es' ? 'sí' : 'yes') : 'no'}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Experiencia -->
+  <section class="sec" id="experiencia" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>06</b> — </span><span id="h-exp">{t('trayectoria')}</span></h2><span class="faint r">2021 — {anio}</span></div>
+      <ol class="path">
+        {experiencia.map((x) => (
+          <li data-fade>
+            <span class="mono faint">{x.periodo[lang]}</span>
+            <span class="p-t">{x.titulo[lang]}<span class="p-l">{x.lugar[lang]}</span><span class="p-x">{x.logro[lang]}</span></span>
+          </li>
+        ))}
+      </ol>
+      <div class="sec-head mono"><h3 class="n">{t('educacion')}</h3></div>
+      <ol class="path">
+        {educacion.map((x) => (
+          <li data-fade>
+            <span class="mono faint">{x.periodo[lang]}</span>
+            <span class="p-t">{x.titulo[lang]}<span class="p-l">{x.lugar[lang]}</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 · Contacto -->
+  <section class="sec contact" id="contacto" aria-labelledby="h-contacto">
+    <div class="wrap">
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>07</b> — </span><span id="h-contacto">{t('contacto')}</span></h2><span class="faint r">{t('disponibleCorto')}</span></div>
+      <div class="rule" data-rule></div>
+      <div class="contact-grid">
+        <div>
+          <p class="lede" data-fade>{lang === 'es'
+            ? 'Busco un equipo donde llevar agentes de IA a producción. Remoto o híbrido, desde San Salvador (GMT−6).'
+            : 'I’m looking for a team where I can take AI agents to production. Remote or hybrid, from San Salvador (GMT−6).'}</p>
+          <a class="contact-big" href={`mailto:${persona.email}`}>
+            {t('escribeme')}<span class="it">.</span><span class="u" aria-hidden="true"></span>
+          </a>
+        </div>
+        <div class="contact-row">
+          <button class="btn btn-mail" type="button" data-copy={persona.email} data-copied={t('copiado')}>
+            <span data-copy-label>{persona.email}</span><span class="hint">{t('copiarCorto')}<span class="sr-only"> {lang === 'es' ? 'correo' : 'email'}</span></span>
+          </button>
+          <a class="btn" href={persona.linkedin} target="_blank" rel="noopener me">LinkedIn<Flecha /></a>
+          <a class="btn" href={persona.github} target="_blank" rel="noopener me">GitHub<Flecha /></a>
+          <a class="btn" href={lang === 'es' ? '/cv-walter-mejia.pdf' : '/cv-walter-mejia-en.pdf'} download>{t('cv')}<Flecha down /></a>
+        </div>
+      </div>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+
+      <div class="sign" aria-hidden="true"><canvas data-firma></canvas></div>
+
+      <footer class="ftr">
+        <p class="colo">{t('colofon')}<span class="mono faint" style="display:block;margin-top:10px">v{version.numero} · {lang === 'es' ? 'actualizado' : 'updated'} {version.fecha[lang]}</span></p>
+        <div class="meta mono faint">
+          <span>© {anio} {persona.nombre}</span>
+          <a class="ul" href="#contenido" data-top>{t('volver')}<Flecha up /></a>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+  import '../scripts/main.ts';
+</script>

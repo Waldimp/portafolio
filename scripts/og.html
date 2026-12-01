@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Plantilla de la imagen Open Graph (1200×630) con las fuentes reales del sitio.
+     Se captura con Edge headless: ver scripts/og.ps1 -->
+<style>
+  @font-face { font-family: 'Schibsted'; src: url('../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+  @font-face { font-family: 'Newsreader'; src: url('../node_modules/@fontsource/newsreader/files/newsreader-latin-300-italic.woff2') format('woff2'); font-style: italic; font-weight: 300; }
+  @font-face { font-family: 'Plex'; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0b0b0a; }
+  body { background: #0b0b0a url('../_fuente/og-puntos.png') no-repeat 0 0 / 1200px 630px; color: #eceae4; font-family: 'Schibsted'; position: relative; }
+  .k { position: absolute; left: 72px; top: 70px; font: 400 18px 'Plex'; letter-spacing: .06em; color: #8c8a82; text-transform: uppercase; }
+  h1 { position: absolute; left: 66px; top: 128px; margin: 0; font-weight: 500; font-size: 124px; line-height: .86; letter-spacing: -.06em; }
+  h1 i { display: block; padding-left: 70px; font: italic 300 132px/1 'Newsreader'; letter-spacing: -.035em; }
+  p { position: absolute; left: 72px; top: 400px; width: 520px; margin: 0; font-size: 30px; line-height: 1.25; letter-spacing: -.02em; }
+  .r { position: absolute; left: 72px; bottom: 52px; font: 400 18px 'Plex'; letter-spacing: .06em; color: #8c8a82; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+  .r b { width: 9px; height: 9px; border-radius: 50%; background: #f2683c; display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="k">San Salvador · El Salvador</div>
+  <h1>Walter<i>Mejía</i></h1>
+  <p id="claim"></p>
+  <div class="r"><b></b>AI Full Stack Engineer</div>
+  <script>
+    var en = location.search.indexOf('en') > -1;
+    document.getElementById('claim').textContent = en
+      ? 'I build AI agents that do the heavy lifting and leave the final call to people.'
+      : 'Construyo agentes de IA que hacen el trabajo pesado y le dejan la última palabra a las personas.';
+  </script>
+</body>
+</html>

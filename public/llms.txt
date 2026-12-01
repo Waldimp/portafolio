@@ -1,0 +1,19 @@
+# Walter Mejía — AI Full Stack Engineer
+
+> Software engineer in San Salvador, El Salvador. Builds AI agents with human sign-off (Google ADK, A2A, MCP, RAG, evaluations) on top of five-plus years of Angular and .NET (Python since 2025). Open to new roles (remote or hybrid, GMT−6).
+
+## Pages
+- [Portfolio (Spanish)](/): main version.
+- [Portfolio (English)](/en/): English version.
+- [CV (PDF)](/cv-walter-mejia.pdf)
+
+## Selected work
+- Labor-case multi-agent orchestrator (Procuraduría General de la República, 2026): deterministic orchestrator, A2A bridge with delegated OAuth, Cloud Run, Gemini Enterprise, human approval before anything final.
+- CLEAY (OBELYSK, 2026, co-founder): LLM planner with typed output, server validation and user confirmation; accuracy on unseen phrasings up from 71.7% to 92%.
+- Institutional RAG assistant (2025): Vertex AI RAG Engine, Agent Engine, Cloud Run BFF.
+- Unified institutional platform (2022–): 17 Angular micro-frontends with Native Federation, .NET 9 backend.
+
+## Contact
+- Email: waltermejia61@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/waltermejiadev/
+- GitHub: https://github.com/Waldimp

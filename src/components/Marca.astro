@@ -1,0 +1,9 @@
+---
+// Monograma: una «W» de 5×5 puntos, la misma gramática que el retrato.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const filas = ['10001', '10001', '10101', '10101', '01010'];
+---
+<svg class={cls} viewBox="0 0 20 20" aria-hidden="true">
+  {filas.flatMap((f, y) => [...f].map((v, x) => v === '1' && <circle cx={2 + x * 4} cy={2 + y * 4} r="1.55" fill="currentColor" />))}
+</svg>

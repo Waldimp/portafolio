@@ -1,0 +1,9 @@
+---
+// Flecha fina dibujada a mano (trazo 1.25). Sin glifos de teclado.
+interface Props { up?: boolean; down?: boolean }
+const { up = false, down = false } = Astro.props;
+const rot = up ? -45 : down ? 135 : 0;
+---
+<svg class="arw" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={rot ? `transform:rotate(${rot}deg)` : undefined}>
+  <path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+</svg>

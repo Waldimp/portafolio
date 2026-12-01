@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="es" path="/404" title="404 — Walter Mejía" description="Esta página no existe." noindex>
+  <main class="nf">
+    <canvas data-nf aria-hidden="true"></canvas>
+    <div class="nf-copy">
+      <h1 class="mono">404 — <span class="muted">Esta ruta no existe · This page doesn’t exist</span></h1>
+      <a class="ul mono" href="/">Volver al inicio · Go home</a>
+    </div>
+  </main>
+  <style>
+    .nf { min-height: 100svh; display: grid; place-items: center; padding: var(--gx); position: relative; }
+    .nf canvas { width: min(88vw, 900px); aspect-ratio: 2.4; }
+    .nf-copy { position: absolute; left: var(--gx); right: var(--gx); bottom: var(--gx); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-weight: 400; }
+    .nf h1 { font-weight: 400; }
+    .nf .muted { text-transform: none; letter-spacing: 0; }
+  </style>
+  <script>
+    import { dibujar404 } from '../scripts/nf.ts';
+    dibujar404();
+  </script>
+</Base>

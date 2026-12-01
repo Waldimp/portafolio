@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+# Foto original y vistas previas: no se versionan ni se publican.
+_fuente/
+# Informe interno de la jornada: no se publica.
+INFORME-JORNADA.*
