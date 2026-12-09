@@ -172,38 +172,58 @@ const roguelite: Glifo = (u, v, t) => {
   return [0, false];
 };
 
-// 05 — Legal Lab: un documento; el pasaje citado se enciende y viaja a la respuesta con su marca de cita.
-const legallab: Glifo = (u, v, t) => {
-  const x0 = 0.1, y0 = 0.1, x1 = 0.5, y1 = 0.9;
-  const citada = Math.floor(t * 0.35) % 6;   // qué línea se cita en este ciclo
-  if (inRect(u, v, x0, y0, x1, y1)) {
-    for (let l = 0; l < 9; l++) {
-      const ly = y0 + 0.08 + l * 0.085;
-      if (Math.abs(v - ly) < 0.012 && u > x0 + 0.04 && u < x1 - 0.04 - (l % 4) * 0.03) {
-        const cita = l === citada + 1 || l === citada + 2;
-        return cita ? [1, true] : [0.55, false];
-      }
+// 05 — Báscula: un camión entra a la plataforma, se detiene y la lectura del peso sube por el cable serial.
+const bascula: Glifo = (u, v, t) => {
+  const ciclo = 7, f = (t % ciclo) / ciclo;
+  // entra (0–0.3), se queda (0.3–0.75), sale (0.75–1)
+  const pos = f < 0.3 ? -0.4 + (f / 0.3) * 0.76 : f < 0.75 ? 0.36 : 0.36 + ((f - 0.75) / 0.25) * 0.8;
+  const quieto = f >= 0.32 && f < 0.75;
+  // plataforma
+  if (inRect(u, v, 0.1, 0.78, 0.62, 0.82)) return [quieto ? 0.9 : 0.6, false];
+  if (inRect(u, v, 0.02, 0.8, 0.98, 0.815)) return [0.2, false];
+  // camión: caja de carga + cabina + ruedas
+  const cx = pos;
+  if (inRect(u, v, cx - 0.2, 0.46, cx + 0.06, 0.7)) return onRect(u, v, cx - 0.2, 0.46, cx + 0.06, 0.7, 0.012) ? [0.95, false] : [0.32, false];
+  if (inRect(u, v, cx + 0.075, 0.54, cx + 0.17, 0.7)) return inRect(u, v, cx + 0.1, 0.57, cx + 0.15, 0.62) ? [0.15, false] : [0.85, false];
+  for (const wx of [cx - 0.15, cx - 0.02, cx + 0.12]) if (Math.hypot(u - wx, (v - 0.73) * A) < 0.03) return [0.95, false];
+  // cable de la plataforma al indicador
+  if (Math.abs(u - 0.8) < 0.007 && v > 0.42 && v < 0.8) {
+    if (!quieto) return [0.22, false];
+    const ph = (t * 0.9) % 1, k = (0.8 - v) / 0.38;
+    return Math.abs(k - ph) < 0.1 ? [1, true] : [0.3, false];
+  }
+  if (Math.abs(v - 0.8) < 0.007 && u > 0.62 && u < 0.8) return [0.22, false];
+  // indicador: cinco dígitos que se llenan cuando el camión está quieto
+  if (inRect(u, v, 0.68, 0.14, 0.94, 0.4)) {
+    if (onRect(u, v, 0.68, 0.14, 0.94, 0.4, 0.01)) return [0.75, false];
+    const lleno = quieto ? Math.min(5, Math.floor(((f - 0.32) / 0.2) * 5) + 1) : 0;
+    for (let d = 0; d < 5; d++) {
+      const dx = 0.71 + d * 0.045;
+      if (inRect(u, v, dx, 0.2, dx + 0.03, 0.34)) return d < lleno ? [1, true] : [0.2, false];
     }
-    return onRect(u, v, x0, y0, x1, y1) ? [0.85, false] : [0.05, false];
-  }
-  // Respuesta: tres líneas y una marca de cita [n] en acento
-  const ax0 = 0.6, ay0 = 0.32, ax1 = 0.92, ay1 = 0.68;
-  if (onRect(u, v, ax0, ay0, ax1, ay1, 0.008)) return [0.6, false];
-  for (let l = 0; l < 3; l++) {
-    const ly = ay0 + 0.09 + l * 0.09;
-    if (Math.abs(v - ly) < 0.012 && u > ax0 + 0.035 && u < ax1 - 0.035 - (l === 2 ? 0.1 : 0)) return [0.75, false];
-  }
-  if (Math.hypot(u - (ax1 - 0.06), (v - (ay1 - 0.07)) * A) < 0.022) return [1, true];
-  // Enlace punteado de la cita a la respuesta
-  const ly = y0 + 0.08 + (citada + 1.5) * 0.085;
-  if (Math.abs(v - (ly + (u - x1) / (ax0 - x1) * (0.5 - ly))) < 0.01 && u > x1 + 0.02 && u < ax0 - 0.01) {
-    const ph = (t * 0.5) % 1, pos = (u - x1) / (ax0 - x1);
-    return Math.abs(pos - ph) < 0.08 ? [1, true] : [0.25, false];
   }
   return [0, false];
 };
 
-const GLIFOS: Record<string, Glifo> = { orquestador, cleay, infopgr, siapp, legallab, pianissimo, roguelite };
+// 08 — Project 13F: oscuridad; una linterna barre la escena y, a veces, algo devuelve la mirada.
+const p13f: Glifo = (u, v, t) => {
+  const lx = 0.5 + Math.sin(t * 0.45) * 0.32, ly = 0.5 + Math.sin(t * 0.31 + 1) * 0.18;
+  const d = Math.hypot(u - lx, (v - ly) * A);
+  const luz = Math.min(1, Math.max(0, 1 - d / 0.27) * 1.6);
+  // escena: puerta con manija, ventana con cruz y piso; solo se ven con la linterna
+  const escena =
+    onRect(u, v, 0.12, 0.24, 0.3, 0.8, 0.014) || Math.hypot(u - 0.265, (v - 0.54) * A) < 0.014 ? 1 :
+    onRect(u, v, 0.44, 0.2, 0.7, 0.48, 0.014) || (Math.abs(u - 0.57) < 0.007 && v > 0.2 && v < 0.48) || (Math.abs(v - 0.34) < 0.007 && u > 0.44 && u < 0.7) ? 0.9 :
+    Math.abs(v - 0.8) < 0.01 ? 0.7 : 0;
+  // ojos: aparecen en un rincón oscuro cada tantos segundos
+  const ojos = Math.sin(t * 0.7) > 0.55;
+  for (const ex of [0.8, 0.86]) if (ojos && Math.hypot(u - ex, (v - 0.36) * A) < 0.016) return [1, true];
+  if (luz <= 0) return [0, false];
+  if (escena) return [escena * luz, false];
+  return [luz * 0.3, false, true];
+};
+
+const GLIFOS: Record<string, Glifo> = { orquestador, cleay, infopgr, siapp, bascula, pianissimo, roguelite, p13f };
 
 export function crearGlifo(canvas: HTMLCanvasElement, id: string, reduced: boolean) {
   const g = GLIFOS[id];

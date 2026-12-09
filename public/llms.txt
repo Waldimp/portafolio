@@ -9,9 +9,11 @@
 
 ## Selected work
 - Labor-case multi-agent orchestrator (Procuraduría General de la República, 2026): deterministic orchestrator, A2A bridge with delegated OAuth, Cloud Run, Gemini Enterprise, human approval before anything final.
-- CLEAY (OBELYSK, 2026, co-founder): LLM planner with typed output, server validation and user confirmation; 92% accuracy on unseen phrasings.
+- CLEAY (OBELYSK, an AI and robotics lab, 2026, co-founder): agentic platform that molds to each company; LLM planner with typed output, server validation and user approval; 92% per-turn accuracy in long test conversations.
 - Institutional RAG assistant (2025): Vertex AI RAG Engine, Agent Engine, Cloud Run BFF.
 - Unified institutional platform (2022–): 20+ Angular micro-frontends with Native Federation, .NET 9 backend.
+- Truck scale control system (freelance, 2022–): C#/.NET WinForms, MySQL, scale integration over serial port and TCP, IP cameras (RTSP).
+- Games in Godot 4 (team projects): Just One More Bet (roguelite for Windows, Android and web) and Project 13F (3D narrative horror).
 
 ## Contact
 - Email: waltermejia61@hotmail.com

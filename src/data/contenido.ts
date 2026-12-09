@@ -67,14 +67,14 @@ export const hero = {
 
 export const sobre = {
   es: [
-    'En la Procuraduría diseñé desde cero el frontend de SIAPP, el sistema interno que reemplazó a los programas que cada área usaba por su lado. Lo sigo liderando y también trabajo en su backend en .NET.',
-    'En 2025 hice un asistente que responde consultas con los documentos oficiales de la institución. Después vino el orquestador, que reparte los casos laborales entre los abogados.',
-    'Aparte, cofundé OBELYSK. Ahí llevo la parte técnica de CLEAY, una app en la que el dueño de un negocio pequeño escribe lo que necesita hacer.',
+    'En la Procuraduría General de la República lideré desde cero el frontend de la plataforma que reemplazó varios sistemas por uno solo, construida con más de 20 micro-frontends. Lo sigo liderando y también trabajo en su backend en .NET.',
+    'Desde 2025, al desarrollo full stack le sumé el desarrollo de agentes. En la Procuraduría diseño sistemas de agentes de IA en Google Cloud. El más grande es un orquestador que recibe los casos laborales, elige al abogado indicado y le prepara el expediente con agentes especializados.',
+    'Además soy cofundador de OBELYSK, un laboratorio de IA y robótica. Ahí lidero el desarrollo de CLEAY, una plataforma agéntica que se moldea a cada empresa: los agentes se encargan de las operaciones de forma autónoma y la persona orquesta y decide.',
   ],
   en: [
-    'At the PGR, El Salvador’s public legal aid office, I designed the frontend of SIAPP from scratch. It’s the internal system that replaced the separate programs each department used to run. I still lead it, and I also work on its .NET backend.',
-    'In 2025 I built an assistant that answers questions using the office’s official documents. After that came the orchestrator, which assigns labor cases to lawyers.',
-    'On the side, I co-founded OBELYSK, where I lead the technical work on CLEAY. It’s an app where small-business owners type what they need done.',
+    'At El Salvador’s Procuraduría General de la República (PGR), I led the frontend of the platform that replaced several systems with a single one, built from scratch as 20+ micro-frontends. I still lead it, and I also work on its .NET backend.',
+    'Since 2025 I’ve added agent development to my full-stack work. At the PGR I design AI agent systems on Google Cloud. The biggest one is an orchestrator that takes in labor cases, picks the right lawyer and prepares the case file with specialized agents.',
+    'I’m also a co-founder of OBELYSK, an AI and robotics lab, where I lead the development of CLEAY: an agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides.',
   ],
 };
 
@@ -88,13 +88,13 @@ export const datosClave: { k: T; v: T }[] = [
 // Interludio: los puntos del retrato se reorganizan en el diagrama del orquestador.
 // Paso 0 se ve con el retrato; paso 1 con el sistema armado; paso 2 cuando el abogado firma.
 export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang, string[]> } = {
-  titulo: { es: 'Cómo funciona el orquestador', en: 'How the orchestrator works' },
+  titulo: { es: 'Un sistema que construí', en: 'A system I built' },
   pasos: [
-    { es: 'Una persona llega con un caso laboral.', en: 'Someone comes in with a labor case.' },
-    { es: 'El orquestador asigna el caso a un abogado. Cuatro agentes lo ayudan a prepararlo.', en: 'The orchestrator assigns the case to a lawyer. Four agents help prepare it.' },
+    { es: 'Una persona llega a la Procuraduría con un problema laboral.', en: 'Someone comes to the PGR with a labor problem.' },
+    { es: 'Un orquestador de agentes de IA elige al abogado y cuatro agentes le preparan el caso.', en: 'An AI agent orchestrator picks the lawyer, and four agents prepare the case.' },
     { es: 'El abogado revisa y decide.', en: 'The lawyer reviews it and decides.' },
   ],
-  pie: { es: 'Lo hice para el área laboral de la Procuraduría.', en: 'I built it for the PGR’s labor department.' },
+  pie: { es: 'Orquestador de casos laborales, hecho para la Procuraduría General de la República.', en: 'Labor case orchestrator, built for El Salvador’s Procuraduría General de la República.' },
   etiquetas: {
     es: ['abogado', 'orquestador', 'receptor', 'demanda', 'corrección', 'apelación', 'estado'],
     en: ['lawyer', 'orchestrator', 'intake', 'drafting', 'correction', 'appeal', 'status'],
@@ -102,7 +102,7 @@ export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang
 };
 
 // Fecha de la última actualización real del contenido (no la del build).
-export const version = { numero: '1.3', fecha: { es: '4 dic 2026', en: 'Dec 4, 2026' } };
+export const version = { numero: '1.4', fecha: { es: '9 dic 2026', en: 'Dec 9, 2026' } };
 
 export type Proyecto = {
   id: string;
@@ -133,21 +133,20 @@ export const proyectos: Proyecto[] = [
     },
     puntos: {
       es: [
-        'Hice el orquestador y el puente A2A que pasa la sesión del abogado de un agente a otro, con OAuth delegado.',
-        'La asignación se calcula con datos de BigQuery. Al abogado le llega un formulario de 12 preguntas ya lleno con lo que contó la persona.',
-        'Son tres servicios en Cloud Run, publicados en Gemini Enterprise.',
+        'Orquestador y puente A2A entre agentes, con la sesión del abogado delegada por OAuth.',
+        'Asignación de casos con datos de BigQuery.',
+        'Tres servicios en Cloud Run, publicados en Gemini Enterprise.',
       ],
       en: [
-        'I built the orchestrator and the A2A bridge that carries the lawyer’s session from one agent to the next, with delegated OAuth.',
-        'Assignment is worked out from data in BigQuery. The lawyer gets a 12-question form already filled in with what the person said.',
-        'It runs as three Cloud Run services, published on Gemini Enterprise.',
+        'Orchestrator and A2A bridge between agents, with the lawyer’s session delegated through OAuth.',
+        'Case assignment driven by BigQuery data.',
+        'Three Cloud Run services, published on Gemini Enterprise.',
       ],
     },
     stack: ['Google ADK', 'A2A', 'A2UI', 'Gemini', 'Cloud Run', 'BigQuery', 'OAuth'],
     notas: [
       { k: { es: 'Para quién', en: 'For whom' }, v: { es: 'Los abogados del área laboral. Reciben el caso con los datos y el inicio de un borrador.', en: 'Labor lawyers. They get the case with its details and the start of a draft.' } },
-      { k: { es: 'Una decisión', en: 'One decision' }, v: { es: 'La asignación del abogado la programé con reglas fijas y sin modelo, porque necesitaba que fuera predecible.', en: 'I wrote the lawyer assignment as fixed rules, without a model, because it had to be predictable.' } },
-      { k: { es: 'Pruebas', en: 'Testing' }, v: { es: 'Lo probé de principio a fin con unos 20 casos inventados, varios con preguntas trampa.', en: 'I tested it end to end with about 20 made-up cases, several with trick questions.' } },
+      { k: { es: 'Pruebas', en: 'Testing' }, v: { es: 'Bancos de pruebas automatizadas y evaluaciones de agentes construidas a partir de casos reales del área laboral.', en: 'Automated test suites and agent evaluations built from real labor cases.' } },
     ],
     leyenda: [
       { tono: 'bone', texto: { es: 'El recorrido del caso', en: 'The case’s path' } },
@@ -160,33 +159,35 @@ export const proyectos: Proyecto[] = [
     anio: '2026',
     tipo: 'pro',
     titulo: { es: 'CLEAY', en: 'CLEAY' },
-    contexto: { es: 'OBELYSK · cofundador', en: 'OBELYSK · co-founder' },
+    contexto: { es: 'OBELYSK · laboratorio de IA y robótica', en: 'OBELYSK · AI and robotics lab' },
     rol: { es: 'Cofundador y líder técnico', en: 'Co-founder and tech lead' },
     resumen: {
-      es: 'El dueño de un negocio pequeño escribe en español lo que necesita hacer y la app se encarga. Rehice el motor: antes eran 44 capas de reglas y ahora un planificador con IA arma un plan que el servidor valida.',
-      en: 'A small-business owner types what they need done in Spanish, and the app takes care of it. I rebuilt the engine. It used to be 44 layers of rules; now an AI planner drafts a plan and the server checks it.',
+      es: 'Una plataforma agéntica que se moldea a cada empresa. Los agentes ejecutan las operaciones de forma autónoma y la persona orquesta y decide. La construí desde cero.',
+      en: 'An agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides. I built it from scratch.',
     },
     puntos: {
       es: [
-        'Comparamos varios modelos y uno de 8B salió mejor que uno de 35B, y costaba mucho menos.',
-        'También hice la memoria con pgvector, el manejo de datos personales y despliegues que se revierten solos si algo falla.',
-        'Dirijo a un equipo de tres desarrolladores.',
+        'Un planificador con IA arma un plan tipado sobre el catálogo de cada empresa y el servidor lo valida antes de ejecutarlo.',
+        'En el laboratorio comparamos modelos: uno de 8B superó a uno de 35B por una fracción del costo.',
+        'Memoria con pgvector, manejo de datos personales y despliegues que se revierten solos si algo falla.',
+        'Lidero a un equipo de tres desarrolladores.',
       ],
       en: [
-        'We compared several models. An 8B model did better than a 35B model and cost much less.',
-        'I also built the memory on pgvector, the handling of personal data, and deployments that roll back automatically if something fails.',
+        'An AI planner builds a typed plan over each company’s catalog, and the server validates it before it runs.',
+        'At the lab we compared models: an 8B model beat a 35B one at a fraction of the cost.',
+        'Memory on pgvector, personal-data handling, and deployments that roll back on their own if something fails.',
         'I lead a team of three developers.',
       ],
     },
-    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'Next.js', 'React 19', 'Ollama', 'Modal'],
-    metrica: { valor: '92%', label: { es: 'de acierto con frases que el sistema no conocía', en: 'accuracy on phrases it hadn’t seen before' } },
+    stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'Next.js', 'React 19', 'Ollama', 'Groq'],
+    metrica: { valor: '92%', label: { es: 'de aciertos por turno en conversaciones largas de prueba', en: 'per-turn accuracy in long test conversations' } },
     notas: [
-      { k: { es: 'Para quién', en: 'For whom' }, v: { es: 'Dueños de negocios pequeños que no tienen tiempo de aprender otro sistema.', en: 'Small-business owners who don’t have time to learn another system.' } },
-      { k: { es: 'Una decisión', en: 'One decision' }, v: { es: 'La IA nunca escribe directo en la base de datos. Todo pasa primero por el servidor y por el dueño.', en: 'The AI never writes straight to the database. Everything goes through the server and the owner first.' } },
+      { k: { es: 'Para quién', en: 'For whom' }, v: { es: 'Empresas que quieren manejar su operación conversando, sin aprender otro sistema.', en: 'Companies that want to run their operations by talking to it, without learning another system.' } },
+      { k: { es: 'Un principio', en: 'One principle' }, v: { es: 'El modelo decide qué hacer y el código lo valida. Nada se ejecuta sin la aprobación de la persona.', en: 'The model decides what to do and the code validates it. Nothing runs without the person’s approval.' } },
     ],
     leyenda: [
-      { tono: 'bone', texto: { es: 'Lo que escribe el dueño', en: 'What the owner types' } },
-      { tono: 'ac', texto: { es: 'Lo que el dueño confirma', en: 'What the owner confirms' } },
+      { tono: 'bone', texto: { es: 'Lo que pide la persona', en: 'What the person asks for' } },
+      { tono: 'ac', texto: { es: 'Lo que la persona aprueba', en: 'What the person approves' } },
     ],
   },
   {
@@ -245,24 +246,34 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
-    id: 'legallab',
-    anio: '2026',
+    id: 'bascula',
+    anio: '2022',
     tipo: 'personal',
-    titulo: { es: 'Obelysk Legal Lab', en: 'Obelysk Legal Lab' },
-    contexto: { es: 'OBELYSK · proyecto interno', en: 'OBELYSK · internal project' },
-    rol: { es: 'Diseño y desarrollo', en: 'Design and development' },
+    titulo: { es: 'Sistema de control de báscula', en: 'Truck scale control system' },
+    contexto: { es: 'Freelance · instalado en clientes', en: 'Freelance · installed at client sites' },
+    rol: { es: 'Diseño, desarrollo y soporte', en: 'Design, development and support' },
     resumen: {
-      es: 'Un asistente legal que corre completo en la computadora de quien lo usa, así que los documentos no salen de ahí. Cada respuesta dice de qué documento salió.',
-      en: 'A legal assistant that runs entirely on the user’s own computer, so the documents never leave it. Every answer says which document it came from.',
+      es: 'Controla la entrada y salida de camiones. Lee el peso directo de la báscula, registra la pesada de entrada y la de salida, y calcula solo el peso neto.',
+      en: 'It tracks trucks coming in and going out. It reads the weight straight from the scale, logs the inbound and outbound weighings, and works out the net weight on its own.',
     },
     puntos: {
-      es: ['Tiene 254 pruebas automatizadas.', 'Mucho de lo que aprendí aquí lo usamos después en CLEAY.'],
-      en: ['It has 254 automated tests.', 'We later reused a lot of it in CLEAY.'],
+      es: [
+        'Se conecta a la báscula por puerto serial o por red, en modo continuo o bajo demanda.',
+        'Integra cámaras IP: video en vivo por RTSP y una foto en cada pesada.',
+        'Reportes en PDF, panel de indicadores, licencias por equipo que se activan sin internet e instalador con actualizaciones.',
+        'Lo acompañé con un manual de usuario y un video tutorial.',
+      ],
+      en: [
+        'It connects to the scale over a serial port or the network, in continuous or on-demand mode.',
+        'It integrates IP cameras: live RTSP video and a photo on every weighing.',
+        'PDF reports, a dashboard, per-machine licenses that activate offline, and an installer with updates.',
+        'It ships with a user manual and a video tutorial I made.',
+      ],
     },
-    stack: ['Python', 'RAG', 'pytest', 'LLM local'],
+    stack: ['C#', '.NET Framework', 'WinForms', 'MySQL', 'SerialPort', 'RTSP'],
     leyenda: [
-      { tono: 'bone', texto: { es: 'El documento', en: 'The document' } },
-      { tono: 'ac', texto: { es: 'La parte que se cita', en: 'The part it cites' } },
+      { tono: 'bone', texto: { es: 'El camión sobre la báscula', en: 'The truck on the scale' } },
+      { tono: 'ac', texto: { es: 'La lectura del peso', en: 'The weight reading' } },
     ],
   },
   {
@@ -273,14 +284,20 @@ export const proyectos: Proyecto[] = [
     contexto: { es: 'Proyecto propio · beta cerrada', en: 'My own project · closed beta' },
     rol: { es: 'Diseño y desarrollo', en: 'Design and development' },
     resumen: {
-      es: 'Le subes la grabación de una pieza de piano y te arma un tutorial con las notas cayendo, para que la practiques.',
-      en: 'You upload a recording of a piano piece and it gives you a falling-notes tutorial so you can practice it.',
+      es: 'Le subes el audio de una pieza de piano, un modelo de IA la transcribe nota por nota y la app te arma un tutorial con las notas cayendo para que la practiques.',
+      en: 'You upload the audio of a piano piece, an AI model transcribes it note by note, and the app builds a falling-notes tutorial so you can practice it.',
     },
     puntos: {
-      es: ['La transcripción la hace un modelo de machine learning en GPU.', 'Cobra con Wompi y tiene tareas programadas.'],
-      en: ['A machine learning model on a GPU does the transcription.', 'It takes payments through Wompi and runs scheduled jobs.'],
+      es: [
+        'La transcripción corre en GPU con un modelo de transcripción de piano de alta resolución.',
+        'Pagos con Wompi, tareas programadas y cerca de 300 pruebas automatizadas.',
+      ],
+      en: [
+        'Transcription runs on a GPU with a high-resolution piano transcription model.',
+        'Wompi payments, scheduled jobs and close to 300 automated tests.',
+      ],
     },
-    stack: ['Next.js', 'Supabase', 'Modal', 'Vercel'],
+    stack: ['Next.js', 'Supabase', 'Python', 'Modal', 'Vercel'],
     leyenda: [
       { tono: 'bone', texto: { es: 'Las notas de la pieza', en: 'The notes of the piece' } },
       { tono: 'ac', texto: { es: 'La tecla que suena', en: 'The key being played' } },
@@ -292,16 +309,52 @@ export const proyectos: Proyecto[] = [
     tipo: 'personal',
     titulo: { es: 'Just One More Bet', en: 'Just One More Bet' },
     contexto: { es: 'Videojuego · en equipo', en: 'Video game · team project' },
-    rol: { es: 'Sistemas e interfaz', en: 'Systems and UI' },
+    rol: { es: 'Sistemas, interfaz y multiplataforma', en: 'Systems, UI and cross-platform' },
     resumen: {
-      es: 'Un roguelite para Android que hicimos en equipo con Godot 4. Yo hice la generación de niveles, la interfaz y la versión para móvil.',
-      en: 'An Android roguelite we made as a team in Godot 4. I did the level generation, the interface and the mobile version.',
+      es: 'Un roguelite de riesgo con temática de casino, hecho en equipo con Godot 4 para Windows, Android y navegador. Cada día tienes 150 segundos y tres acciones para juntar lo que debes antes de que llegue el cobrador.',
+      en: 'A casino-themed risk roguelite we made as a team in Godot 4, for Windows, Android and the browser. Each day you get 150 seconds and three actions to pay what you owe before the collector shows up.',
     },
-    puntos: { es: ['339 de los 580 commits del juego son míos.'], en: ['339 of the game’s 580 commits are mine.'] },
-    stack: ['Godot 4', 'GDScript', 'Android'],
+    puntos: {
+      es: [
+        'Me encargué de la generación procedural de niveles, la interfaz, los controles para cada plataforma y la versión de Android.',
+        'Tiene minijuegos de tragamonedas, ruleta y blackjack, y se puede jugar en itch.io.',
+      ],
+      en: [
+        'I handled the procedural level generation, the interface, the controls for each platform and the Android build.',
+        'It has slot, roulette and blackjack minigames, and you can play it on itch.io.',
+      ],
+    },
+    stack: ['Godot 4', 'GDScript', 'Windows', 'Android', 'Web'],
     leyenda: [
       { tono: 'bone', texto: { es: 'El mapa generado', en: 'The generated map' } },
       { tono: 'ac', texto: { es: 'El jugador', en: 'The player' } },
+    ],
+  },
+  {
+    id: 'p13f',
+    anio: '2026',
+    tipo: 'personal',
+    titulo: { es: 'Project 13F', en: 'Project 13F' },
+    contexto: { es: 'Videojuego · en equipo · demo publicada', en: 'Video game · team project · demo released' },
+    rol: { es: 'Desarrollo y versión móvil', en: 'Development and mobile version' },
+    resumen: {
+      es: 'Un juego narrativo de terror en 3D, hecho en equipo con Godot 4. Recorres lugares como una gasolinera y una iglesia mientras la historia avanza con diálogos.',
+      en: 'A narrative 3D horror game we made as a team in Godot 4. You move through places like a gas station and a church while the story unfolds through dialogue.',
+    },
+    puntos: {
+      es: [
+        'Hice la versión móvil: controles táctiles con joystick virtual, un modo de gráficos ligeros y la exportación a Android.',
+        'También integré personajes y escenas. La demo se exporta a Windows, web y Android.',
+      ],
+      en: [
+        'I built the mobile version: touch controls with a virtual joystick, a low-graphics mode and the Android export.',
+        'I also integrated characters and scenes. The demo exports to Windows, web and Android.',
+      ],
+    },
+    stack: ['Godot 4', 'GDScript', '3D', 'Android'],
+    leyenda: [
+      { tono: 'bone', texto: { es: 'Lo que alumbra la linterna', en: 'What the flashlight shows' } },
+      { tono: 'ac', texto: { es: 'Lo que te mira', en: 'What’s watching you' } },
     ],
   },
 ];
@@ -351,7 +404,9 @@ export const experiencia: { periodo: T; titulo: T; lugar: T; logro: T }[] = [
   { periodo: { es: '2022 — hoy', en: '2022 — now' }, titulo: { es: 'Líder de frontend y desarrollo de agentes', en: 'Frontend lead, AI agents' }, lugar: PGR,
     logro: { es: 'Lidero el frontend de SIAPP y desde 2025 desarrollo agentes de IA en Google Cloud.', en: 'I lead the SIAPP frontend, and since 2025 I’ve been building AI agents on Google Cloud.' } },
   { periodo: { es: '2026 — hoy', en: '2026 — now' }, titulo: { es: 'Cofundador y líder técnico', en: 'Co-founder and tech lead' }, lugar: { es: 'OBELYSK · laboratorio de IA y robótica', en: 'OBELYSK · AI and robotics lab' },
-    logro: { es: 'Estoy a cargo de la parte técnica de CLEAY, con un equipo de tres desarrolladores.', en: 'I’m in charge of the technical side of CLEAY, with a team of three developers.' } },
+    logro: { es: 'Lidero el desarrollo de CLEAY, la plataforma agéntica del laboratorio, con un equipo de tres desarrolladores.', en: 'I lead the development of CLEAY, the lab’s agentic platform, with a team of three developers.' } },
+  { periodo: { es: '2022 — hoy', en: '2022 — now' }, titulo: { es: 'Desarrollador freelance', en: 'Freelance developer' }, lugar: { es: 'Proyectos propios · C# y .NET', en: 'Independent projects · C# and .NET' },
+    logro: { es: 'Desarrollo y mantengo un sistema de control de báscula para camiones, conectado al equipo por puerto serial o por red, con cámaras, reportes e instalador.', en: 'I build and maintain a truck scale control system that connects to the hardware over a serial port or the network, with cameras, reports and an installer.' } },
   { periodo: { es: '2025 — 2026', en: '2025 — 2026' }, titulo: { es: 'Evaluador de código generado por IA', en: 'AI Training Contributor' }, lugar: { es: 'Outlier AI · remoto', en: 'Outlier AI · remote' },
     logro: { es: 'Revisaba código generado por IA en Node, React y Vue, buscando errores, fallas de seguridad y pruebas que faltaran.', en: 'I reviewed AI-generated code in Node, React and Vue, looking for bugs, security holes and missing tests.' } },
   { periodo: { es: '2021 — 2022', en: '2021 — 2022' }, titulo: { es: 'Desarrollador full stack', en: 'Full-stack developer' }, lugar: { es: 'Brothers Mechanical Inc. · EE. UU., remoto', en: 'Brothers Mechanical Inc. · USA, remote' },
@@ -361,4 +416,5 @@ export const experiencia: { periodo: T; titulo: T; lugar: T; logro: T }[] = [
 export const educacion: { periodo: T; titulo: T; lugar: T }[] = [
   { periodo: { es: '2022 — 2026', en: '2022 — 2026' }, titulo: { es: 'Ingeniería en Ciencias de la Computación', en: 'Computer Science Engineering' }, lugar: { es: 'Universidad Don Bosco · egresado, me gradúo en 2027', en: 'Universidad Don Bosco · coursework completed, graduating in 2027' } },
   { periodo: { es: '2020 — 2021', en: '2020 — 2021' }, titulo: { es: 'Técnico en Ciencias de la Computación', en: 'Technical degree in Computer Science' }, lugar: { es: 'Universidad Don Bosco · Cum Laude', en: 'Universidad Don Bosco · Cum Laude' } },
+  { periodo: { es: '2018 — 2020', en: '2018 — 2020' }, titulo: { es: 'Bachillerato Técnico en Sistemas Informáticos', en: 'Technical high school diploma in Computer Systems' }, lugar: { es: 'Colegio Don Bosco', en: 'Colegio Don Bosco' } },
 ];
