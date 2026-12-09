@@ -60,8 +60,8 @@ export const hero = {
     en: 'I build web applications and AI agents, from the interface to the cloud.',
   },
   bajada: {
-    es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño agentes con Google ADK, RAG y A2A, para una institución pública y para una startup que cofundé.',
-    en: '5+ years building software with Angular, .NET and Node. These days I also design agents with Google ADK, RAG and A2A, for a public institution and for a startup I co-founded.',
+    es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño sistemas de agentes con Google ADK, RAG y A2A para una institución pública, y una plataforma agéntica en el laboratorio que cofundé.',
+    en: '5+ years building software with Angular, .NET and Node. These days I also design agent systems with Google ADK, RAG and A2A for a public institution, and an agentic platform at the lab I co-founded.',
   },
 };
 
@@ -88,13 +88,13 @@ export const datosClave: { k: T; v: T }[] = [
 // Interludio: los puntos del retrato se reorganizan en el diagrama del orquestador.
 // Paso 0 se ve con el retrato; paso 1 con el sistema armado; paso 2 cuando el abogado firma.
 export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang, string[]> } = {
-  titulo: { es: 'Un sistema que construí', en: 'A system I built' },
+  titulo: { es: 'En lo que trabajo ahora', en: 'What I’m working on now' },
   pasos: [
-    { es: 'Una persona llega a la Procuraduría con un problema laboral.', en: 'Someone comes to the PGR with a labor problem.' },
-    { es: 'Un orquestador de agentes de IA elige al abogado y cuatro agentes le preparan el caso.', en: 'An AI agent orchestrator picks the lawyer, and four agents prepare the case.' },
+    { es: 'Una persona cuenta su caso.', en: 'Someone describes their case.' },
+    { es: 'Los agentes lo ordenan y eligen al abogado.', en: 'The agents sort it out and pick the lawyer.' },
     { es: 'El abogado revisa y decide.', en: 'The lawyer reviews it and decides.' },
   ],
-  pie: { es: 'Orquestador de casos laborales, hecho para la Procuraduría General de la República.', en: 'Labor case orchestrator, built for El Salvador’s Procuraduría General de la República.' },
+  pie: { es: 'Orquestador de agentes de IA para los casos laborales de la Procuraduría General de la República.', en: 'An AI agent orchestrator for labor cases at El Salvador’s Procuraduría General de la República.' },
   etiquetas: {
     es: ['abogado', 'orquestador', 'receptor', 'demanda', 'corrección', 'apelación', 'estado'],
     en: ['lawyer', 'orchestrator', 'intake', 'drafting', 'correction', 'appeal', 'status'],
@@ -128,19 +128,19 @@ export const proyectos: Proyecto[] = [
     contexto: PGR,
     rol: { es: 'Diseño y desarrollo', en: 'Design and development' },
     resumen: {
-      es: 'La persona le cuenta su caso a un agente. El sistema elige qué abogado lo atiende y lo apoya con cuatro agentes: demanda, correcciones, apelación y seguimiento.',
-      en: 'A person describes their case to an agent. The system picks the lawyer who will handle it and backs them with four agents: claim, corrections, appeal and follow-up.',
+      es: 'La persona le cuenta su caso a un agente. El sistema elige qué abogado lo atiende y lo apoya con subagentes especializados en demanda, correcciones, apelación y seguimiento.',
+      en: 'A person describes their case to an agent. The system picks the lawyer who will handle it and backs them with subagents specialized in claims, corrections, appeals and follow-up.',
     },
     puntos: {
       es: [
         'Orquestador y puente A2A entre agentes, con la sesión del abogado delegada por OAuth.',
         'Asignación de casos con datos de BigQuery.',
-        'Tres servicios en Cloud Run, publicados en Gemini Enterprise.',
+        'Tres servicios en Cloud Run, integrados en Gemini Enterprise.',
       ],
       en: [
         'Orchestrator and A2A bridge between agents, with the lawyer’s session delegated through OAuth.',
         'Case assignment driven by BigQuery data.',
-        'Three Cloud Run services, published on Gemini Enterprise.',
+        'Three Cloud Run services, integrated into Gemini Enterprise.',
       ],
     },
     stack: ['Google ADK', 'A2A', 'A2UI', 'Gemini', 'Cloud Run', 'BigQuery', 'OAuth'],
@@ -261,13 +261,11 @@ export const proyectos: Proyecto[] = [
         'Se conecta a la báscula por puerto serial o por red, en modo continuo o bajo demanda.',
         'Integra cámaras IP: video en vivo por RTSP y una foto en cada pesada.',
         'Reportes en PDF, panel de indicadores, licencias por equipo que se activan sin internet e instalador con actualizaciones.',
-        'Lo acompañé con un manual de usuario y un video tutorial.',
       ],
       en: [
         'It connects to the scale over a serial port or the network, in continuous or on-demand mode.',
         'It integrates IP cameras: live RTSP video and a photo on every weighing.',
         'PDF reports, a dashboard, per-machine licenses that activate offline, and an installer with updates.',
-        'It ships with a user manual and a video tutorial I made.',
       ],
     },
     stack: ['C#', '.NET Framework', 'WinForms', 'MySQL', 'SerialPort', 'RTSP'],
@@ -336,19 +334,21 @@ export const proyectos: Proyecto[] = [
     tipo: 'personal',
     titulo: { es: 'Project 13F', en: 'Project 13F' },
     contexto: { es: 'Videojuego · en equipo · demo publicada', en: 'Video game · team project · demo released' },
-    rol: { es: 'Desarrollo y versión móvil', en: 'Development and mobile version' },
+    rol: { es: 'Jugabilidad, escenas y versión móvil', en: 'Gameplay, scenes and mobile version' },
     resumen: {
       es: 'Un juego narrativo de terror en 3D, hecho en equipo con Godot 4. Recorres lugares como una gasolinera y una iglesia mientras la historia avanza con diálogos.',
       en: 'A narrative 3D horror game we made as a team in Godot 4. You move through places like a gas station and a church while the story unfolds through dialogue.',
     },
     puntos: {
       es: [
-        'Hice la versión móvil: controles táctiles con joystick virtual, un modo de gráficos ligeros y la exportación a Android.',
-        'También integré personajes y escenas. La demo se exporta a Windows, web y Android.',
+        'Programé el sistema de diálogos: componentes reutilizables que se activan por cercanía o por interacción, con enfoque de cámara y una interfaz rediseñada.',
+        'Armé escenas completas con personajes animados, puertas, llaves y objetos interactivos, y les di vida con luces que fallan, sonido y sustos sincronizados.',
+        'Hice la versión móvil: controles táctiles con joystick virtual, ajustes de rendimiento y la exportación a Android.',
       ],
       en: [
-        'I built the mobile version: touch controls with a virtual joystick, a low-graphics mode and the Android export.',
-        'I also integrated characters and scenes. The demo exports to Windows, web and Android.',
+        'I wrote the dialogue system: reusable components triggered by proximity or interaction, with camera focus and a redesigned interface.',
+        'I built full scenes with animated characters, doors, keys and interactive objects, and brought them to life with flickering lights, sound and timed scares.',
+        'I built the mobile version: touch controls with a virtual joystick, performance tuning and the Android export.',
       ],
     },
     stack: ['Godot 4', 'GDScript', '3D', 'Android'],
@@ -396,7 +396,7 @@ export const matriz: { nombre: string; grupo: T; desde: number; hasta: number }[
   { nombre: 'Flutter · Dart', grupo: { es: 'Móvil', en: 'Mobile' }, desde: 2021, hasta: 2023 },
   { nombre: 'Node.js · MySQL', grupo: { es: 'Backend', en: 'Backend' }, desde: 2021, hasta: 2022 },
   { nombre: 'Godot · GDScript', grupo: { es: 'Juegos', en: 'Games' }, desde: 2026, hasta: 2026 },
-  { nombre: 'Claude Code · Codex', grupo: { es: 'Herramientas', en: 'Tools' }, desde: 2026, hasta: 2026 },
+  { nombre: 'Claude Code · Codex', grupo: { es: 'Herramientas', en: 'Tools' }, desde: 2025, hasta: 2026 },
 ];
 
 // Primero los puestos actuales, luego los anteriores (cada grupo del más reciente al más antiguo).

@@ -113,7 +113,7 @@ export function crearFirma(canvas: HTMLCanvasElement, texto: string, reduced: bo
       const vel = Math.hypot(vx[j], vy[j]);
       const lejos = Math.hypot(x - hx, y - hy);
       const wave = reduced ? 0 : Math.sin(hx * 0.012 - t * 1.1) * 0.06;
-      const rad = sp * (0.3 + 0.12 * a + wave * a + Math.min(0.25, lejos * 0.01));
+      const rad = sp * (0.26 + 0.1 * a + wave * a + Math.min(0.2, lejos * 0.008));
       const path = !cae[j] && (vel > 1.1 || lejos > sp * 1.5) ? ac : bone;
       path.moveTo(x + rad, y); path.arc(x, y, Math.max(0.4, rad), 0, Math.PI * 2);
     }
