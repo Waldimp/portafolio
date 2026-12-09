@@ -23,7 +23,7 @@ await sharp(Buffer.from(marca(512, 96))).png().toFile('public/icon-512.png');
 const { cols, rows, cells } = JSON.parse(readFileSync('src/data/retrato.json', 'utf8'));
 const vals = cells.split(',').map(Number);
 const og = (lang) => {
-  const size = 600, step = size / cols, ox = 640, oy = 40;
+  const size = 540, step = size / cols, ox = 620, oy = 45;   // el círculo cabe entero en 1200×630
   let dots = '';
   vals.forEach((v, i) => {
     if (!v) return;
@@ -32,8 +32,8 @@ const og = (lang) => {
     dots += `<circle cx="${(ox + (i % cols + 0.5) * step).toFixed(1)}" cy="${(oy + (Math.floor(i / cols) + 0.5) * step).toFixed(1)}" r="${r.toFixed(2)}"/>`;
   });
   const claim = lang === 'es'
-    ? ['Construyo agentes de IA que trabajan', 'en producción y saben cuándo', 'preguntarle a una persona.']
-    : ['I build AI agents that run in', 'production and know when', 'to ask a human.'];
+    ? ['Construyo aplicaciones web y', 'agentes de IA, desde la interfaz', 'hasta la nube.']
+    : ['I build web applications and', 'AI agents, from the interface', 'to the cloud.'];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <rect width="1200" height="630" fill="${BG}"/>
   <g fill="${BONE}" opacity="0.92">${dots}</g>

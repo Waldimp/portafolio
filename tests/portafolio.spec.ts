@@ -60,16 +60,15 @@ test.describe('interacción', () => {
   test.beforeEach(async ({ page }) => { await sinPrecarga(page); await page.goto('/'); });
 
   test('el retrato y los glifos dibujan puntos', async ({ page }) => {
-    await page.waitForTimeout(3500);
     const pintado = (sel: string) => page.locator(sel).first().evaluate((c: HTMLCanvasElement) => {
       const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
       let n = 0; for (let i = 3; i < d.length; i += 4 * 17) if (d[i] > 0) n++;
       return n;
     });
-    expect(await pintado('[data-morph-canvas]')).toBeGreaterThan(500);
+    // Con la suite en paralelo la máquina va más lenta: se reintenta en vez de esperar un tiempo fijo.
+    await expect.poll(() => pintado('[data-morph-canvas]'), { timeout: 10000 }).toBeGreaterThan(500);
     await page.locator('#p-orquestador').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(800);
-    expect(await pintado('[data-glyph="orquestador"]')).toBeGreaterThan(50);
+    await expect.poll(() => pintado('[data-glyph="orquestador"]'), { timeout: 10000 }).toBeGreaterThan(50);
   });
 
   test('acordeón de proyectos: abre, cierra y gestiona inert/aria', async ({ page }) => {
@@ -81,7 +80,7 @@ test.describe('interacción', () => {
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     await expect(li.locator('.job-panel')).not.toHaveAttribute('inert', '');
-    await expect(li.getByText('71.7%')).toBeVisible({ timeout: 4000 });
+    await expect(li.getByText('92%')).toBeVisible({ timeout: 4000 });
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
   });
@@ -89,7 +88,7 @@ test.describe('interacción', () => {
   test('cambio de idioma lleva a la versión en inglés y vuelve', async ({ page }) => {
     await page.locator('.lang').click();
     await expect(page).toHaveURL(/\/en\/$/);
-    await expect(page.locator('.hero .claim')).toContainText('I build AI agents');
+    await expect(page.locator('.hero .claim')).toContainText('AI agents');
     await page.locator('.lang').click();
     await expect(page).toHaveURL(/\/$/);
   });

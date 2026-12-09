@@ -105,7 +105,7 @@ let n = 0;
     <div class="wrap">
       <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>02</b> — </span><span id="h-trabajo">{t('trabajo')}</span></h2><span class="faint r">{pad(proyectos.length)} {lang === 'es' ? 'proyectos' : 'projects'}</span></div>
       <p class="h2" data-dots style="margin:clamp(24px,3vw,40px) 0 clamp(40px,5vw,72px)">
-        {lang === 'es' ? 'Agentes, plataformas y productos. Del diseño al despliegue.' : 'Agents, platforms and products. From design to deployment.'}
+        {lang === 'es' ? 'Proyectos de la Procuraduría, de OBELYSK y algunos que hice aparte.' : 'Projects from the PGR, from OBELYSK, and a few I did on the side.'}
       </p>
       {grupos.map((g) => (
         <Fragment>
@@ -168,14 +168,14 @@ let n = 0;
   <!-- 03 · Método -->
   <section class="sec method" id="metodo" aria-labelledby="h-metodo">
     <div class="wrap">
-      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>03</b> — </span><span id="h-metodo">{t('metodo')}</span></h2><span class="faint r">{lang === 'es' ? 'Desarrollo agéntico' : 'Agentic development'}</span></div>
+      <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>03</b> — </span><span id="h-metodo">{t('metodo')}</span></h2><span class="faint r">{lang === 'es' ? 'De la idea al despliegue' : 'From idea to deploy'}</span></div>
       <div class="rule" data-rule></div>
       <div class="grid" style="margin-top:clamp(40px,5vw,72px)">
         <div class="method-side">
-          <p class="h2">{lang === 'es' ? 'Uso IA para ir más rápido, no para pensar menos.' : 'I use AI to move faster, not to think less.'}</p>
+          <p class="h2">{lang === 'es' ? 'Cambios pequeños, probados y fáciles de revisar.' : 'Small changes, tested and easy to review.'}</p>
           <p class="body" data-fade>{lang === 'es'
-            ? 'Trabajo con agentes de código todos los días, pero el criterio no se delega: especifico, dirijo, reviso y mido antes de que algo llegue a producción.'
-            : 'I work with coding agents every day, but judgment isn’t delegated: I specify, direct, review and measure before anything reaches production.'}</p>
+            ? 'Uso Claude Code y Codex como cualquier otra herramienta del día a día. Lo que no delego es entender el código: leo y pruebo cada cambio antes de subirlo.'
+            : 'I use Claude Code and Codex like any other everyday tool. What I don’t hand off is understanding the code: I read and test every change before I push it.'}</p>
         </div>
         <div class="method-steps" data-steps>
           <span class="method-progress" aria-hidden="true" data-steps-progress></span>
@@ -213,7 +213,7 @@ let n = 0;
     <div class="wrap">
       <div class="sec-head mono"><h2 class="n"><span aria-hidden="true"><b>05</b> — </span><span id="h-stack">{t('stack')}</span></h2></div>
       <p class="h2" data-dots style="margin:clamp(24px,3vw,40px) 0 clamp(48px,6vw,80px)">
-        {lang === 'es' ? 'Del componente al agente.' : 'From the component to the agent.'}
+        {lang === 'es' ? 'Qué he usado y desde cuándo.' : 'What I’ve used, and since when.'}
       </p>
       <div class="matrix-wrap" data-matrix>
         <table class="matrix">
@@ -274,8 +274,8 @@ let n = 0;
       <div class="contact-grid">
         <div>
           <p class="lede" data-fade>{lang === 'es'
-            ? 'Busco un equipo donde llevar agentes de IA a producción. Remoto o híbrido, desde San Salvador (GMT−6).'
-            : 'I’m looking for a team where I can take AI agents to production. Remote or hybrid, from San Salvador (GMT−6).'}</p>
+            ? 'Me sumo a equipos que necesitan construir el producto web y los agentes de IA que van dentro. Trabajo remoto o híbrido desde San Salvador (GMT−6).'
+            : 'I join teams that need to build both the web product and the AI agents inside it. I work remote or hybrid from San Salvador (GMT−6).'}</p>
           <a class="contact-big" href={`mailto:${persona.email}`}>
             {t('escribeme')}<span class="it">.</span><span class="u" aria-hidden="true"></span>
           </a>
