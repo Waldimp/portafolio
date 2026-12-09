@@ -81,6 +81,19 @@ export function crearMorph(canvas: HTMLCanvasElement, anclaA: HTMLElement, ancla
     W = rc.width; H = rc.height;
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     A = caja(anclaA, rc); B = caja(anclaB, rc);
+    // El diagrama no puede pisar el título de arriba ni los pasos de abajo:
+    // si no cabe, se encoge al espacio libre entre ambos.
+    const ui = anclaB.parentElement?.querySelector<HTMLElement>('[data-morph]');
+    const cab = ui?.querySelector<HTMLElement>('.morph-head'), pie = ui?.querySelector<HTMLElement>('.morph-foot');
+    if (cab && pie) {
+      const arriba = cab.getBoundingClientRect().bottom - rc.top + 12;
+      const abajo = pie.getBoundingClientRect().top - rc.top - 16;
+      const libre = abajo - arriba;
+      if (libre > 120 && (B.y < arriba || B.y + B.s > abajo)) {
+        const s = Math.min(B.s, libre);
+        B = { x: B.x + (B.s - s) / 2, y: arriba + (libre - s) / 2, s };
+      }
+    }
   };
   const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const easeOut = (x: number) => 1 - Math.pow(1 - x, 4);
