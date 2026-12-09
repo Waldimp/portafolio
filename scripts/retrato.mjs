@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const SRC = '_fuente/foto-800.jpg';
-const COLS = 112;            // densidad horizontal de la matriz
+const COLS = 100;            // densidad horizontal de la matriz
 const TOL = Number(process.argv[2] ?? 26);
 
 const img = sharp(SRC);
@@ -62,16 +62,33 @@ for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
 const subj = lum.filter((_, i) => cov[i] > 0.5).sort((a, b) => a - b);
 const rank = v => { let lo = 0, hi = subj.length; while (lo < hi) { const mid = (lo + hi) >> 1; subj[mid] < v ? lo = mid + 1 : hi = mid; } return lo / subj.length; };
 
+// El retrato va dentro de un círculo: el sujeto con su luz real y el fondo como trama
+// tenue y pareja. La máscara se suaviza (caja 5x5) para que no haya contorno recortado.
+const soft = new Float32Array(COLS * ROWS);
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  let s = 0, k = 0;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const rr = r + dy, cc = c + dx;
+    if (rr < 0 || cc < 0 || rr >= ROWS || cc >= COLS) continue;
+    s += cov[rr * COLS + cc]; k++;
+  }
+  soft[r * COLS + c] = s / k;
+}
+
+// Círculo completo dentro de la matriz (2 celdas de margen) y borde que se apaga parejo.
+const R = Math.min(COLS, ROWS) / 2 - 2, cx = (COLS - 1) / 2, cy = (ROWS - 1) / 2;
+const FONDO = 0.13, PISO = 0.12;   // el piso evita huecos donde la ropa es oscura
+
 const cells = lum.map((v, i) => {
-  if (cov[i] <= 0.5) return 0;
-  const row = Math.floor(i / COLS);
-  const eq = rank(v);
-  const mix = 0.5 * eq + 0.5 * Math.pow(v, 1.3);     // conserva volumen y contraste real
-  let val = 0.1 + 0.9 * Math.pow(mix, 1.35);          // curva más contrastada: ojos y boca legibles
-  const fade = Math.pow(Math.min(1, Math.max(0, (ROWS * 0.86 - row) / (ROWS * 0.22))), 1.4); // se desvanece hacia abajo
-  val *= fade;
-  if (val < 0.06) return 0;
-  return Math.round(val * 99) + 1;                    // 1..100, 0 = vacío
+  const r = Math.floor(i / COLS), c = i % COLS;
+  const e = Math.hypot(c - cx, r - cy) / R;
+  if (e > 1) return 0;
+  const mix = 0.5 * rank(v) + 0.5 * Math.pow(v, 1.3);   // conserva volumen y contraste real
+  const sujeto = 0.1 + 0.9 * Math.pow(mix, 1.35);        // curva más contrastada: ojos y boca legibles
+  let val = Math.max(PISO, FONDO + (sujeto - FONDO) * Math.pow(soft[i], 1.5));
+  val *= Math.min(1, (1 - e) / 0.2);                     // borde del círculo
+  if (val < 0.02) return 0;
+  return Math.round(Math.max(0.03, val) * 99) + 1;       // 1..100, 0 = vacío
 });
 
 mkdirSync('src/data', { recursive: true });
