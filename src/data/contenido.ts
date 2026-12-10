@@ -60,20 +60,20 @@ export const hero = {
     en: 'I build web applications and AI agents, from the interface to the cloud.',
   },
   bajada: {
-    es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño sistemas de agentes con Google ADK, RAG y A2A para una institución pública, y una plataforma agéntica en el laboratorio que cofundé.',
-    en: '5+ years building software with Angular, .NET and Node. These days I also design agent systems with Google ADK, RAG and A2A for a public institution, and an agentic platform at the lab I co-founded.',
+    es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño sistemas de agentes con Google ADK, RAG y A2A para una institución pública, y una plataforma agéntica en la startup que cofundé.',
+    en: '5+ years building software with Angular, .NET and Node. These days I also design agent systems with Google ADK, RAG and A2A for a public institution, and an agentic platform at the startup I co-founded.',
   },
 };
 
 export const sobre = {
   es: [
-    'En la Procuraduría General de la República lideré desde cero el frontend de la plataforma que reemplazó varios sistemas por uno solo, construida con más de 20 micro-frontends. Lo sigo liderando y también trabajo en su backend en .NET.',
-    'Desde 2025, al desarrollo full stack le sumé el desarrollo de agentes. En la Procuraduría diseño sistemas de agentes de IA en Google Cloud. El más grande es un orquestador que recibe los casos laborales, elige al abogado indicado y le prepara el expediente con agentes especializados.',
+    'En la Procuraduría General de la República lideré desde cero el frontend de la plataforma que reemplazó varios sistemas por uno solo, construida con más de 20 micro-frontends y también trabajo en su backend en .NET.',
+    'Desde 2025, al desarrollo full stack le sumé el desarrollo de agentes, diseñando sistemas de agentes de IA en Google Cloud. El más ambicioso es un orquestador para los casos laborales de la Procuraduría: un agente escucha a la persona, el sistema enruta el caso al abogado indicado y, para cuando él lo abre, otros agentes ya le adelantaron el borrador.',
     'Además soy cofundador de OBELYSK, un laboratorio de IA y robótica. Ahí lidero el desarrollo de CLEAY, una plataforma agéntica que se moldea a cada empresa: los agentes se encargan de las operaciones de forma autónoma y la persona orquesta y decide.',
   ],
   en: [
-    'At El Salvador’s Procuraduría General de la República (PGR), I led the frontend of the platform that replaced several systems with a single one, built from scratch as 20+ micro-frontends. I still lead it, and I also work on its .NET backend.',
-    'Since 2025 I’ve added agent development to my full-stack work. At the PGR I design AI agent systems on Google Cloud. The biggest one is an orchestrator that takes in labor cases, picks the right lawyer and prepares the case file with specialized agents.',
+    'At El Salvador’s Procuraduría General de la República (PGR), I led the frontend of the platform that replaced several systems with a single one, built from scratch as 20+ micro-frontends, and I also work on its .NET backend.',
+    'Since 2025 I’ve added agent development to my full-stack work, designing AI agent systems on Google Cloud. The most ambitious one is an orchestrator for the PGR’s labor cases: one agent listens to the person, the system routes the case to the right lawyer, and by the time they open it, other agents have already started the draft.',
     'I’m also a co-founder of OBELYSK, an AI and robotics lab, where I lead the development of CLEAY: an agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides.',
   ],
 };
@@ -102,7 +102,7 @@ export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang
 };
 
 // Fecha de la última actualización real del contenido (no la del build).
-export const version = { numero: '1.4', fecha: { es: '9 dic 2026', en: 'Dec 9, 2026' } };
+export const version = { numero: '1.5', fecha: { es: '10 dic 2026', en: 'Dec 10, 2026' } };
 
 export type Proyecto = {
   id: string;
@@ -162,19 +162,19 @@ export const proyectos: Proyecto[] = [
     contexto: { es: 'OBELYSK · laboratorio de IA y robótica', en: 'OBELYSK · AI and robotics lab' },
     rol: { es: 'Cofundador y líder técnico', en: 'Co-founder and tech lead' },
     resumen: {
-      es: 'Una plataforma agéntica que se moldea a cada empresa. Los agentes ejecutan las operaciones de forma autónoma y la persona orquesta y decide. La construí desde cero.',
-      en: 'An agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides. I built it from scratch.',
+      es: 'Una plataforma agéntica que se moldea a cada empresa. Los agentes ejecutan las operaciones de forma autónoma y la persona orquesta y decide.',
+      en: 'An agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides.',
     },
     puntos: {
       es: [
         'Un planificador con IA arma un plan tipado sobre el catálogo de cada empresa y el servidor lo valida antes de ejecutarlo.',
-        'En el laboratorio comparamos modelos: uno de 8B superó a uno de 35B por una fracción del costo.',
+        'En el laboratorio evaluamos modelos de distintos tamaños midiendo aciertos, consumo de tokens y costo, para quedarnos con el que más rinde por cada dólar.',
         'Memoria con pgvector, manejo de datos personales y despliegues que se revierten solos si algo falla.',
         'Lidero a un equipo de tres desarrolladores.',
       ],
       en: [
         'An AI planner builds a typed plan over each company’s catalog, and the server validates it before it runs.',
-        'At the lab we compared models: an 8B model beat a 35B one at a fraction of the cost.',
+        'At the lab we benchmark models of different sizes on accuracy, token usage and cost, and keep the one that delivers the most per dollar.',
         'Memory on pgvector, personal-data handling, and deployments that roll back on their own if something fails.',
         'I lead a team of three developers.',
       ],
@@ -206,7 +206,7 @@ export const proyectos: Proyecto[] = [
       en: ['It uses Vertex AI (RAG Engine and Agent Engine) and runs on Cloud Run.'],
     },
     notas: [
-      { k: { es: 'Un problema', en: 'A problem' }, v: { es: 'En un momento el contexto del agente pasó del millón de tokens. Para arreglarlo tuve que cambiar cuatro repositorios a la vez: el agente, el BFF, el backend en .NET y el frontend.', en: 'At one point the agent’s context went past a million tokens. Fixing it meant changing four repositories at once: the agent, the BFF, the .NET backend and the frontend.' } },
+      { k: { es: 'Optimización', en: 'Optimization' }, v: { es: 'Cuando el contexto del agente superó el millón de tokens, rediseñé cómo viaja la conversación entre el agente, el BFF, el backend en .NET y el frontend, con cambios coordinados en los cuatro repositorios.', en: 'When the agent’s context passed a million tokens, I redesigned how the conversation flows between the agent, the BFF, the .NET backend and the frontend, with coordinated changes across all four repositories.' } },
     ],
     stack: ['Vertex AI', 'RAG Engine', 'Agent Engine', 'Cloud Run', '.NET', 'Angular'],
     leyenda: [
