@@ -56,8 +56,8 @@ export const ui: Record<string, T> = {
 
 export const hero = {
   titular: {
-    es: 'Construyo aplicaciones web y agentes de IA, desde la interfaz hasta la nube.',
-    en: 'I build web applications and AI agents, from the interface to the cloud.',
+    es: 'Construyo aplicaciones web y agentes de IA que trabajan dentro de ellas.',
+    en: 'I build web applications and the AI agents that work inside them.',
   },
   bajada: {
     es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño sistemas de agentes con Google ADK, RAG y A2A para una institución pública, y una plataforma agéntica en la startup que cofundé.',

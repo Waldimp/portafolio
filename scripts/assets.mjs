@@ -32,8 +32,8 @@ const og = (lang) => {
     dots += `<circle cx="${(ox + (i % cols + 0.5) * step).toFixed(1)}" cy="${(oy + (Math.floor(i / cols) + 0.5) * step).toFixed(1)}" r="${r.toFixed(2)}"/>`;
   });
   const claim = lang === 'es'
-    ? ['Construyo aplicaciones web y', 'agentes de IA, desde la interfaz', 'hasta la nube.']
-    : ['I build web applications and', 'AI agents, from the interface', 'to the cloud.'];
+    ? ['Construyo aplicaciones web y', 'agentes de IA que trabajan', 'dentro de ellas.']
+    : ['I build web applications and', 'the AI agents that work', 'inside them.'];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <rect width="1200" height="630" fill="${BG}"/>
   <g fill="${BONE}" opacity="0.92">${dots}</g>
