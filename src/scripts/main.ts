@@ -92,7 +92,9 @@ if (reduced) {
   const claim = $('.hero .claim [data-split]');
   if (claim) {
     const sp = SplitText.create(claim, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'none' });
-    tl.from(sp.lines, { yPercent: 105, duration: 1.3, stagger: 0.08, onComplete: () => sp.revert() }, 0.45);
+    gsap.set(sp.lines, { yPercent: 105 });          // las líneas quedan bajo su máscara antes de mostrarse
+    (claim as HTMLElement).style.visibility = 'visible';
+    tl.from(sp.lines, { yPercent: 105, duration: 1.3, stagger: 0.08, immediateRender: true, onComplete: () => sp.revert() }, 0.45);
   }
   tl.to($$('.hero [data-fade]'), { opacity: 1, duration: 1.4, stagger: 0.09, ease: 'power2.out' }, 0.8);
 }

@@ -122,10 +122,13 @@ p, li, dd { text-wrap: pretty; }
 .js .rv-line { display: block; overflow: clip; padding-bottom: .06em; margin-bottom: -.06em; }
 .js .rv-line > span { display: block; will-change: transform; }
 .js [data-fade] { opacity: 0; }
+/* El titular del hero espera oculto a que main.ts lo parta en líneas; si no, se ve entero un instante y luego "salta". */
+.js .hero .claim [data-split] { visibility: hidden; }
 .js [data-rule] { clip-path: inset(0 100% 0 0); }   /* se recorta, no se escala: los puntos no se deforman */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-fade] { opacity: 1; }
+  .js .hero .claim [data-split] { visibility: visible; }
   .js [data-rule] { clip-path: none; }
 }
 
