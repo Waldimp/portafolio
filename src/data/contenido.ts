@@ -23,7 +23,7 @@ type T = Record<Lang, string>;
 const PGR: T = { es: 'Procuraduría General de la República', en: 'Procuraduría General de la República (PGR), El Salvador' };
 
 export const ui: Record<string, T> = {
-  rol: { es: 'AI Full Stack Engineer', en: 'AI Full Stack Engineer' },
+  rol: { es: 'Full Stack Engineer · Agentes de IA', en: 'Full Stack Engineer · AI Agents' },
   disponible: { es: 'Abierto a nuevos roles', en: 'Open to new roles' },
   disponibleCorto: { es: 'Remoto · híbrido', en: 'Remote · hybrid' },
   bajar: { es: 'Desliza', en: 'Scroll' },
@@ -46,18 +46,18 @@ export const ui: Record<string, T> = {
   copiar: { es: 'Copiar correo', en: 'Copy email' },
   copiarCorto: { es: 'copiar', en: 'copy' },
   copiado: { es: 'Copiado', en: 'Copied' },
-  cv: { es: 'Descargar CV', en: 'Download CV' },
+  cv: { es: 'Ver CV', en: 'View CV' },
   volver: { es: 'Volver arriba', en: 'Back to top' },
   colofon: {
-    es: 'Hice este sitio en San Salvador.',
-    en: 'I built this site in San Salvador.',
+    es: 'San Salvador',
+    en: 'San Salvador',
   },
 };
 
 export const hero = {
   titular: {
-    es: 'Construyo aplicaciones web y agentes de IA que trabajan dentro de ellas.',
-    en: 'I build web applications and the AI agents that work inside them.',
+    es: 'Construyo software con agentes de IA dentro.',
+    en: 'I build software with AI agents inside.',
   },
   bajada: {
     es: 'Más de 5 años haciendo software con Angular, .NET y Node. Hoy también diseño sistemas de agentes con Google ADK, RAG y A2A para una institución pública, y una plataforma agéntica en la startup que cofundé.',
@@ -68,13 +68,13 @@ export const hero = {
 export const sobre = {
   es: [
     'En la Procuraduría General de la República lideré desde cero el frontend de la plataforma que reemplazó varios sistemas por uno solo, construida con más de 20 micro-frontends y también trabajo en su backend en .NET.',
-    'Desde 2025, al desarrollo full stack le sumé el desarrollo de agentes, diseñando sistemas de agentes de IA en Google Cloud. El más ambicioso es un orquestador para los casos laborales de la Procuraduría: un agente escucha a la persona, el sistema enruta el caso al abogado indicado y, para cuando él lo abre, otros agentes ya le adelantaron el borrador.',
-    'Además soy cofundador de OBELYSK, un laboratorio de IA y robótica. Ahí lidero el desarrollo de CLEAY, una plataforma agéntica que se moldea a cada empresa: los agentes se encargan de las operaciones de forma autónoma y la persona orquesta y decide.',
+    'Desde 2025, al desarrollo full stack le sumé el desarrollo de agentes, diseñando sistemas de agentes de IA en Google Cloud. El más ambicioso es un orquestador para los casos laborales de la Procuraduría. Un agente escucha a la persona, el sistema enruta el caso al abogado indicado y, para cuando él lo abre, otros agentes ya le adelantaron el borrador.',
+    'Además soy cofundador de OBELYSK, un laboratorio de IA y robótica. Ahí lidero el desarrollo de CLEAY, una plataforma agéntica que se moldea a cada empresa. Los agentes se encargan de las operaciones de forma autónoma y la persona orquesta y decide.',
   ],
   en: [
     'At El Salvador’s Procuraduría General de la República (PGR), I led the frontend of the platform that replaced several systems with a single one, built from scratch as 20+ micro-frontends, and I also work on its .NET backend.',
-    'Since 2025 I’ve added agent development to my full-stack work, designing AI agent systems on Google Cloud. The most ambitious one is an orchestrator for the PGR’s labor cases: one agent listens to the person, the system routes the case to the right lawyer, and by the time they open it, other agents have already started the draft.',
-    'I’m also a co-founder of OBELYSK, an AI and robotics lab, where I lead the development of CLEAY: an agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides.',
+    'Since 2025 I’ve added agent development to my full-stack work, designing AI agent systems on Google Cloud. The most ambitious one is an orchestrator for the PGR’s labor cases. One agent listens to the person, the system routes the case to the right lawyer, and by the time they open it, other agents have already started the draft.',
+    'I’m also a co-founder of OBELYSK, an AI and robotics lab, where I lead the development of CLEAY, an agentic platform that molds itself to each company. The agents run the operations on their own, and the person orchestrates and decides.',
   ],
 };
 
@@ -90,8 +90,8 @@ export const datosClave: { k: T; v: T }[] = [
 export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang, string[]> } = {
   titulo: { es: 'En lo que trabajo ahora', en: 'What I’m working on now' },
   pasos: [
-    { es: 'Una persona cuenta su caso.', en: 'Someone describes their case.' },
-    { es: 'Los agentes lo ordenan y eligen al abogado.', en: 'The agents sort it out and pick the lawyer.' },
+    { es: 'Una persona cuenta qué le pasó en su trabajo.', en: 'Someone explains what happened at work.' },
+    { es: 'Los agentes arman el caso y lo asignan al abogado.', en: 'The agents build the case and assign it to a lawyer.' },
     { es: 'El abogado revisa y decide.', en: 'The lawyer reviews it and decides.' },
   ],
   pie: { es: 'Orquestador de agentes de IA para los casos laborales de la Procuraduría General de la República.', en: 'An AI agent orchestrator for labor cases at El Salvador’s Procuraduría General de la República.' },
@@ -102,7 +102,7 @@ export const interludio: { titulo: T; pasos: T[]; pie: T; etiquetas: Record<Lang
 };
 
 // Fecha de la última actualización real del contenido (no la del build).
-export const version = { numero: '1.5', fecha: { es: '10 dic 2026', en: 'Dec 10, 2026' } };
+export const version = { numero: '1.6', fecha: { es: 'dic 2026', en: 'Dec 2026' } };   // en el pie solo se muestra el mes y el año
 
 export type Proyecto = {
   id: string;
@@ -221,25 +221,25 @@ export const proyectos: Proyecto[] = [
     tipo: 'pro',
     titulo: { es: 'SIAPP', en: 'SIAPP' },
     contexto: PGR,
-    rol: { es: 'Líder de frontend', en: 'Frontend lead' },
+    rol: { es: 'Full stack desde el inicio, hoy líder de frontend', en: 'Full stack from day one, now frontend lead' },
     resumen: {
-      es: 'El sistema interno de la Procuraduría. Diseñé el frontend desde cero y sigo a cargo de él.',
-      en: 'The PGR’s internal system. I designed the frontend from scratch and I’m still in charge of it.',
+      es: 'El sistema interno de la Procuraduría. Trabajé en él como full stack desde que se empezó a construir y hoy lidero su frontend.',
+      en: 'The PGR’s internal system. I worked on it full stack from the day it started, and today I lead its frontend.',
     },
     puntos: {
       es: [
         'Más de 20 micro-frontends en Angular, con Native Federation y Nx.',
-        'Backend en .NET 9 con SQL Server, tareas en segundo plano con Hangfire y avisos en tiempo real con SignalR.',
+        'En el backend en .NET hice la conexión con el registro nacional de personas, el gestor de procesos y casos, y los permisos por perfil y menú.',
         'Una app móvil en React Native, CI en GitLab y pruebas E2E con Playwright.',
       ],
       en: [
         '20+ Angular micro-frontends, with Native Federation and Nx.',
-        'A .NET 9 backend on SQL Server, with background jobs in Hangfire and real-time notifications in SignalR.',
+        'On the .NET backend I built the link to the national ID registry, the process and case manager, and permissions by role and menu.',
         'A React Native mobile app, GitLab CI and end-to-end tests in Playwright.',
       ],
     },
     stack: ['Angular', 'Native Federation', 'Nx', '.NET 9', 'SQL Server', 'GitLab CI'],
-    metrica: { valor: '1,500+', label: { es: 'commits míos en el frontend', en: 'commits I’ve made to the frontend' } },
+    metrica: { valor: '1,500+', label: { es: 'commits', en: 'commits' } },
     leyenda: [
       { tono: 'bone', texto: { es: 'La plataforma', en: 'The platform' } },
       { tono: 'ac', texto: { es: 'Uno de los módulos', en: 'One of the modules' } },
@@ -259,12 +259,12 @@ export const proyectos: Proyecto[] = [
     puntos: {
       es: [
         'Se conecta a la báscula por puerto serial o por red, en modo continuo o bajo demanda.',
-        'Integra cámaras IP: video en vivo por RTSP y una foto en cada pesada.',
+        'Integra cámaras IP con video en vivo por RTSP y una foto en cada pesada.',
         'Reportes en PDF, panel de indicadores, licencias por equipo que se activan sin internet e instalador con actualizaciones.',
       ],
       en: [
         'It connects to the scale over a serial port or the network, in continuous or on-demand mode.',
-        'It integrates IP cameras: live RTSP video and a photo on every weighing.',
+        'It integrates IP cameras with live RTSP video and a photo on every weighing.',
         'PDF reports, a dashboard, per-machine licenses that activate offline, and an installer with updates.',
       ],
     },
@@ -341,14 +341,14 @@ export const proyectos: Proyecto[] = [
     },
     puntos: {
       es: [
-        'Programé el sistema de diálogos: componentes reutilizables que se activan por cercanía o por interacción, con enfoque de cámara y una interfaz rediseñada.',
+        'Programé un sistema de diálogos reutilizable que se activa por cercanía o por interacción, con enfoque de cámara y una interfaz rediseñada.',
         'Armé escenas completas con personajes animados, puertas, llaves y objetos interactivos, y les di vida con luces que fallan, sonido y sustos sincronizados.',
-        'Hice la versión móvil: controles táctiles con joystick virtual, ajustes de rendimiento y la exportación a Android.',
+        'Hice la versión móvil, con controles táctiles y joystick virtual, ajustes de rendimiento y la exportación a Android.',
       ],
       en: [
-        'I wrote the dialogue system: reusable components triggered by proximity or interaction, with camera focus and a redesigned interface.',
+        'I wrote a reusable dialogue system, triggered by proximity or interaction, with camera focus and a redesigned interface.',
         'I built full scenes with animated characters, doors, keys and interactive objects, and brought them to life with flickering lights, sound and timed scares.',
-        'I built the mobile version: touch controls with a virtual joystick, performance tuning and the Android export.',
+        'I built the mobile version, with touch controls, a virtual joystick, performance tuning and the Android export.',
       ],
     },
     stack: ['Godot 4', 'GDScript', '3D', 'Android'],
@@ -363,14 +363,14 @@ export const metodo: Record<Lang, { titulo: string; texto: string }[]> = {
   es: [
     { titulo: 'Definir', texto: 'Antes de programar escribo qué tiene que hacer el sistema y qué no puede hacer.' },
     { titulo: 'Programar', texto: 'Trabajo por partes y respeto las convenciones de cada proyecto. Lo repetitivo se lo dejo a los agentes de código.' },
-    { titulo: 'Revisar', texto: 'Leo el diff completo, corro el build y las pruebas, y lo abro en el navegador. Si no lo entiendo, no lo subo.' },
+    { titulo: 'Revisar', texto: 'Leo el diff completo, corro el build y las pruebas, y lo pruebo en el navegador antes de subirlo.' },
     { titulo: 'Medir', texto: 'Pruebas automáticas para la lógica. Si hay un modelo de IA de por medio, lo pruebo con un grupo fijo de casos antes y después de cada cambio.' },
     { titulo: 'Entregar', texto: 'Pull requests pequeños, fáciles de revertir si algo sale mal.' },
   ],
   en: [
     { titulo: 'Define', texto: 'Before I write code, I write down what the system has to do and what it can’t do.' },
     { titulo: 'Build', texto: 'I work in small pieces and follow each project’s conventions. The repetitive parts go to coding agents.' },
-    { titulo: 'Review', texto: 'I read the whole diff, run the build and the tests, and open it in the browser. If I don’t understand it, it doesn’t go in.' },
+    { titulo: 'Review', texto: 'I read the whole diff, run the build and the tests, and check it in the browser before it goes in.' },
     { titulo: 'Measure', texto: 'Automated tests for the logic. When there’s an AI model involved, I also run it against a fixed set of cases before and after every change.' },
     { titulo: 'Ship', texto: 'Small pull requests that are easy to revert if something goes wrong.' },
   ],

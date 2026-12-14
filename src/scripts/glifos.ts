@@ -274,7 +274,12 @@ export function crearGlifo(canvas: HTMLCanvasElement, id: string, reduced: boole
 
   const loop = (now: number) => { if (!on) return; draw(now); raf = requestAnimationFrame(loop); };
 
-  const ro = new ResizeObserver(() => { layout(); draw(performance.now()); });
+  // Al empezar a observar también avisa: solo se redibuja si el tamaño cambió de verdad.
+  const ro = new ResizeObserver(([en]) => {
+    const r = en.contentRect;
+    if (W && Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
+    layout(); draw(performance.now());
+  });
   ro.observe(canvas);
 
   return {

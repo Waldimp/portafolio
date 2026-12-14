@@ -52,7 +52,7 @@ let n = 0;
         <h1 class="hero-name hero-copy" id="nombre" data-hero-name>
           <span class="rv-line"><span>Walter</span></span>
           <span class="rv-line l2"><span class="it">Mejía</span></span>
-          <span class="sr-only"> — {t('rol')}</span>
+          <span class="sr-only">, {t('rol')}</span>
         </h1>
         <div class="hero-meta hero-copy">
           <p class="claim"><span class="sr-only">{hero.titular[lang]}</span><span aria-hidden="true" data-split>{hero.titular[lang]}</span></p>
@@ -174,8 +174,8 @@ let n = 0;
         <div class="method-side">
           <p class="h2">{lang === 'es' ? 'Cambios pequeños, probados y fáciles de revisar.' : 'Small changes, tested and easy to review.'}</p>
           <p class="body" data-fade>{lang === 'es'
-            ? 'Uso Claude Code y Codex como cualquier otra herramienta del día a día. Lo que no delego es entender el código: leo y pruebo cada cambio antes de subirlo.'
-            : 'I use Claude Code and Codex like any other everyday tool. What I don’t hand off is understanding the code: I read and test every change before I push it.'}</p>
+            ? 'Uso Claude Code y Codex como cualquier otra herramienta del día a día. Lo que no delego es entender el código, así que leo y pruebo cada cambio antes de subirlo.'
+            : 'I use Claude Code and Codex like any other everyday tool. What I don’t hand off is understanding the code, so I read and test every change before I push it.'}</p>
         </div>
         <div class="method-steps" data-steps>
           <span class="method-progress" aria-hidden="true" data-steps-progress></span>
@@ -286,7 +286,7 @@ let n = 0;
           </button>
           <a class="btn" href={persona.linkedin} target="_blank" rel="noopener me">LinkedIn<Flecha /></a>
           <a class="btn" href={persona.github} target="_blank" rel="noopener me">GitHub<Flecha /></a>
-          <a class="btn" href={lang === 'es' ? '/cv-walter-mejia.pdf' : '/cv-walter-mejia-en.pdf'} download>{t('cv')}<Flecha down /></a>
+          <a class="btn" href={lang === 'es' ? '/cv-walter-mejia.pdf' : '/cv-walter-mejia-en.pdf'} target="_blank" rel="noopener">{t('cv')}<Flecha /></a>
         </div>
       </div>
       <span class="sr-only" aria-live="polite" data-copy-status></span>
@@ -294,7 +294,7 @@ let n = 0;
       <div class="sign" aria-hidden="true"><canvas data-firma></canvas></div>
 
       <footer class="ftr">
-        <p class="colo">{t('colofon')}<span class="mono faint" style="display:block;margin-top:10px">v{version.numero} · {lang === 'es' ? 'actualizado' : 'updated'} {version.fecha[lang]}</span></p>
+        <p class="colo">{t('colofon')}<span class="mono faint" style="display:block;margin-top:10px">{version.fecha[lang]}</span></p>
         <div class="meta mono faint">
           <span>© {anio} {persona.nombre}</span>
           <a class="ul" href="#contenido" data-top>{t('volver')}<Flecha up /></a>

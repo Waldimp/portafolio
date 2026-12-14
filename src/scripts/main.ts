@@ -98,10 +98,27 @@ if (reduced) {
 }
 
 /* ── Módulos diferidos: glifos, cifras y firma ───────────── */
+// Cada módulo se prepara una sola vez: en un rato libre del navegador después de la entrada,
+// o antes, si la sección se acerca a la pantalla. Así su trabajo inicial no cae en medio del scroll.
+const previas: (() => void)[] = [];
 const cuandoVisible = (el: Element, fn: () => void, margin = '400px') => {
-  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin });
+  let hecho = false;
+  const una = () => { if (hecho) return; hecho = true; io.disconnect(); fn(); };
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) una(); }, { rootMargin: margin });
   io.observe(el);
+  previas.push(una);
 };
+// Sin plazo: si el navegador nunca queda libre (p. ej. scroll continuo), no se fuerza nada
+// y cada módulo se prepara al acercarse, como antes.
+const enReposo = (fn: () => void) =>
+  'requestIdleCallback' in window ? requestIdleCallback(fn) : setTimeout(fn, 300);
+const prepararEnReposo = () => {
+  const sig = previas.shift();
+  if (!sig) return;
+  enReposo(() => { sig(); prepararEnReposo(); });   // de a uno por rato libre: ninguna tarea larga
+};
+const alCargar = () => setTimeout(prepararEnReposo, reduced ? 0 : 2600);   // después de la entrada del hero
+if (document.readyState === 'complete') alCargar(); else addEventListener('load', alCargar, { once: true });
 
 type Glifo = { play(): void; pause(): void };
 const glifos = new Map<string, Glifo>();
@@ -151,32 +168,74 @@ $$<HTMLCanvasElement>('[data-cifra]').forEach((c) => cuandoVisible(c, async () =
 }, '300px'));
 
 /* ── Coreografía de la escena (ligada al scroll, en "cámara lenta") ──
-   0.00–0.28  el texto del hero se retira despacio
-   0.14–0.38  cuando el texto va a medio camino, el retrato viaja al centro
-   0.30–0.68  la cara se reorganiza en el orquestador
-   0.72–1.00  el abogado firma (sello) y un caso recorre el sistema */
+   p = progreso del hero; m = progreso del morph (p 0.12→0.86)
+   p 0.00–0.17  el texto del hero se retira
+   p 0.09–0.30  el retrato viaja al centro mientras se condensa en un orbe que gira
+   m 0.24–0.31  «En lo que trabajo ahora» aparece en grande encima del orbe
+   m 0.33–0.40  después, el pie (qué es y para quién) aparece debajo
+   m 0.44–0.54  el título sube a su sitio, el pie baja al suyo y el núcleo se asienta
+   m 0.54–0.91  receptor (paso 1) → especialistas (paso 2) → abogado (paso 3)
+   m 0.91–1.00  firma; luego un caso recorre el sistema
+   Cada texto entra cuando llega su parte del diagrama, no antes.
+   Todo se anima con opacity y transform: nada fuerza a recalcular el layout. */
 const heroEl = $('[data-hero]'), ui = $('[data-morph]');
 if (morph && heroEl && ui && !reduced) {
   const pasos = $$('[data-paso]', ui);
+  const cab = $('.morph-head', ui), pie = $('.morph-pie', ui);
+  const titulo = $('.morph-head .n', ui), fig = $('.morph-head > span', ui);
+  const stage = $('.hero-stage', heroEl)!;
   const copia = $$('.hero-copy', heroEl);
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-  ScrollTrigger.create({
-    trigger: heroEl, start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (s) => {
-      const p = s.progress;
-      const kOut = clamp01(p / 0.28);
-      // Solo opacidad y posición: el h1 sigue existiendo para los lectores de pantalla.
-      copia.forEach((el) => { el.style.opacity = String(1 - kOut); el.style.transform = `translate3d(0,${-56 * kOut}px,0)`; el.style.pointerEvents = kOut > 0.5 ? 'none' : ''; });
-      ui.style.opacity = String(clamp01((p - 0.2) / 0.1));
-      morph.setMover(clamp01((p - 0.14) / 0.24));
-      morph.set(clamp01((p - 0.3) / 0.38));
-      const activo = p < 0.42 ? 0 : p < 0.72 ? 1 : 2;
-      pasos.forEach((li, i) => { li.classList.toggle('is-on', i === activo); li.classList.toggle('is-past', i < activo); });
-      morph.firma(activo === 2);
-    },
-  });
-  pasos[0]?.classList.add('is-on');
-  ScrollTrigger.addEventListener('refresh', () => morph.relayout());
+  const UMBRAL = [0.56, 0.67, 0.8];   // cuándo nace cada paso (alineado con morph.ts)
+  // Escribe estilos solo si cambian: el scroll llama a pintar() en cada cuadro.
+  const previo = new WeakMap<HTMLElement, string>();
+  const estilo = (el: HTMLElement | null, op: number, tr: string) => {
+    if (!el) return;
+    const clave = op.toFixed(3) + tr;
+    if (previo.get(el) === clave) return;
+    previo.set(el, clave);
+    el.style.opacity = op.toFixed(3);
+    el.style.transform = tr;
+  };
+  const ver = (el: HTMLElement | null, k: number) => estilo(el, k, k >= 1 ? '' : `translate3d(0,${((1 - k) * 14).toFixed(1)}px,0)`);
+  // Geometría del título en grande, centrado sobre el núcleo; se mide al cargar y al cambiar el tamaño.
+  // El pie hace lo mismo por debajo: aparece bajo el núcleo y baja a su lugar, abajo a la derecha.
+  let geo = { dx: 0, dy: 0, s: 1 }, geoPie = { dx: 0, dy: 0, s: 1 };
+  const medir = () => {
+    if (!titulo || !pie) return;
+    titulo.style.transform = ''; pie.style.transform = ''; previo.delete(titulo); previo.delete(pie);
+    const st = stage.getBoundingClientRect(), r = titulo.getBoundingClientRect(), rp = pie.getBoundingClientRect(), nu = morph.nucleo();
+    const movil = innerWidth < 860;
+    const s = movil ? 1.9 : 2.7, sp = movil ? 1.1 : 1.35;
+    geo = { s, dx: nu.x - (r.width * s) / 2 - (r.left - st.left), dy: nu.y - nu.r - 40 - r.height * s - (r.top - st.top) };
+    geoPie = { s: sp, dx: nu.x - (rp.width * sp) / 2 - (rp.left - st.left), dy: nu.y + nu.r + (movil ? 64 : 96) - (rp.top - st.top) };
+  };
+  const enGrande = (g: number, k: typeof geo) => g <= 0 ? '' : `translate3d(${(k.dx * g).toFixed(1)}px,${(k.dy * g).toFixed(1)}px,0) scale(${(1 + (k.s - 1) * g).toFixed(3)})`;
+  const pintar = (p: number) => {
+    const kOut = clamp01(p / 0.17);
+    // Solo opacidad y posición: el h1 sigue existiendo para los lectores de pantalla.
+    copia.forEach((el) => { estilo(el, 1 - kOut, `translate3d(0,${(-56 * kOut).toFixed(1)}px,0)`); el.style.pointerEvents = kOut > 0.5 ? 'none' : ''; });
+    const m = clamp01((p - 0.12) / 0.74);
+    morph.setMover(clamp01((p - 0.09) / 0.21));
+    morph.set(m);
+    // Título: aparece en grande sobre el núcleo y luego sube a su lugar.
+    // Uno y después el otro: primero el título, luego el pie; una pausa y ambos se van a su sitio.
+    const kIn = clamp01((m - 0.24) / 0.07), kSube = m <= 0.44 ? 0 : 1 - Math.pow(1 - clamp01((m - 0.44) / 0.1), 3);
+    const g = 1 - kSube;
+    estilo(cab, kIn, '');
+    estilo(titulo, 1, enGrande(g, geo));
+    estilo(fig, kSube, '');
+    estilo(pie, clamp01((m - 0.33) / 0.07), enGrande(g, geoPie));
+    pasos.forEach((li, i) => ver(li, clamp01((m - UMBRAL[i]) / 0.08)));
+    const activo = m < UMBRAL[1] ? 0 : m < UMBRAL[2] ? 1 : 2;
+    pasos.forEach((li, i) => { li.classList.toggle('is-on', i === activo); li.classList.toggle('is-past', i < activo); });
+    morph.firma(m >= 0.91);
+  };
+  ui.style.opacity = '1';   // la capa queda visible; cada pieza entra por su cuenta
+  let ultimo = 0;
+  medir(); pintar(0);
+  ScrollTrigger.create({ trigger: heroEl, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (s) => pintar((ultimo = s.progress)) });
+  ScrollTrigger.addEventListener('refresh', () => { morph.relayout(); medir(); pintar(ultimo); });
 }
 
 const canvasF = $<HTMLCanvasElement>('[data-firma]');

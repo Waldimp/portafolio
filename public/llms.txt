@@ -1,4 +1,4 @@
-# Walter Mejía — AI Full Stack Engineer
+# Walter Mejía | Full Stack Engineer · AI Agents
 
 > Software engineer in San Salvador, El Salvador. Builds AI agents with human sign-off (Google ADK, A2A, MCP, RAG, evaluations) on top of five-plus years of Angular and .NET (Python since 2025). Open to new roles (remote or hybrid, GMT−6).
 

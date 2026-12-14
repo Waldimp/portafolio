@@ -32,8 +32,8 @@ const og = (lang) => {
     dots += `<circle cx="${(ox + (i % cols + 0.5) * step).toFixed(1)}" cy="${(oy + (Math.floor(i / cols) + 0.5) * step).toFixed(1)}" r="${r.toFixed(2)}"/>`;
   });
   const claim = lang === 'es'
-    ? ['Construyo aplicaciones web y', 'agentes de IA que trabajan', 'dentro de ellas.']
-    : ['I build web applications and', 'the AI agents that work', 'inside them.'];
+    ? ['Construyo software', 'con agentes de IA', 'dentro.']
+    : ['I build software', 'with AI agents', 'inside.'];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <rect width="1200" height="630" fill="${BG}"/>
   <g fill="${BONE}" opacity="0.92">${dots}</g>
@@ -54,7 +54,7 @@ await sharp(Buffer.from(og('es'))).png().toFile('_fuente/og-respaldo.png');
 await sharp(Buffer.from(og('en'))).png().toFile('_fuente/og-en-respaldo.png');
 
 writeFileSync('public/site.webmanifest', JSON.stringify({
-  name: 'Walter Mejía — AI Full Stack Engineer', short_name: 'Walter Mejía', start_url: '/', display: 'browser',
+  name: 'Walter Mejía | Full Stack Engineer', short_name: 'Walter Mejía', start_url: '/', display: 'browser',
   background_color: BG, theme_color: BG,
   icons: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 2));

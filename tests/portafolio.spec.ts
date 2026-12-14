@@ -19,7 +19,7 @@ test.describe('carga y SEO', () => {
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('h1')).toContainText(h1);
       await expect(page.locator('h1')).toContainText('Mejía');
-      expect(await page.title()).toMatch(/Walter Mejía — AI Full Stack Engineer/);
+      expect(await page.title()).toMatch(/Walter Mejía \| Full Stack Engineer · (Agentes de IA|AI Agents)/);
       const desc = await page.locator('meta[name="description"]').getAttribute('content');
       expect(desc!.length).toBeGreaterThan(110);
       expect(desc!.length).toBeLessThan(170);
@@ -98,7 +98,9 @@ test.describe('interacción', () => {
     const li = page.locator('a[href*="linkedin.com"]');
     await expect(li).toHaveAttribute('target', '_blank');
     await expect(li).toHaveAttribute('rel', /noopener/);
-    await expect(page.locator('a[download]')).toHaveAttribute('href', '/cv-walter-mejia.pdf');
+    const cv = page.locator('a[href="/cv-walter-mejia.pdf"]');
+    await expect(cv).toHaveAttribute('target', '_blank');
+    await expect(cv).not.toHaveAttribute('download', /.*/);
   });
 
   test('copiar correo muestra confirmación', async ({ page, context, browserName }) => {
@@ -221,7 +223,7 @@ test.describe('accesibilidad y movimiento', () => {
 
   test('la versión en inglés ofrece el CV en inglés', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('a[download]')).toHaveAttribute('href', '/cv-walter-mejia-en.pdf');
+    await expect(page.locator('a[href="/cv-walter-mejia-en.pdf"]')).toHaveAttribute('target', '_blank');
   });
 
   test('al bajar, el texto del hero se retira y aparece la transformación', async ({ page }) => {

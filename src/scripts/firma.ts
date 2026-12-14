@@ -146,7 +146,12 @@ export function crearFirma(canvas: HTMLCanvasElement, texto: string, reduced: bo
     else { on = false; cancelAnimationFrame(raf); }
   }, { threshold: [0, 0.35] });
   let rt = 0;
-  const ro = new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(() => { muestrear(); draw(performance.now()); }, 150); });
+  // El observador avisa también al empezar a observar: si el tamaño no cambió, no se vuelve a muestrear.
+  const ro = new ResizeObserver(([en]) => {
+    const r = en.contentRect;
+    if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
+    clearTimeout(rt); rt = window.setTimeout(() => { muestrear(); draw(performance.now()); }, 150);
+  });
 
   const iniciar = () => { muestrear(); draw(performance.now()); io.observe(canvas); ro.observe(canvas); };
   (document.fonts?.ready ?? Promise.resolve()).then(iniciar);
